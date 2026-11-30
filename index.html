@@ -3179,6 +3179,7 @@
                 if (!wrap) return;
                 wrap.innerHTML = "";
                 sites.forEach((s, i) => {
+                    if (s.general) return; // "General (No Site)" bills live under Suppliers / Workers, not as a site card
                     const { rec, exp, paid, pending, bal } = calc(i);
                     const isOpen = openSite === i;
                     const hasSC = s.labCats.some(lc => s.lab[lc] && s.lab[lc].contract !== null);
@@ -4606,7 +4607,7 @@
                     .map(p => ({ label: p.name, sub: "Balance " + fmt(p.pending + p.openOut) + (p.phone ? " · " + p.phone : ""), go: () => { vsFilters.q = p.name; showTab("vendors"); } })));
                 add("Workers", buildPartyMap("worker").filter(p => p.name !== "(Unknown)" && has(p.name, p.phone, p.upi, p.position))
                     .map(p => ({ label: p.name, sub: (p.position ? p.position + " · " : "") + "Pending " + fmt(p.pending) + (p.phone ? " · " + p.phone : ""), go: () => { wkFilters.q = p.name; showTab("labours"); } })));
-                add("Sites", sites.map((st, i) => ({ st, i })).filter(x => has(x.st.name))
+                add("Sites", sites.map((st, i) => ({ st, i })).filter(x => !x.st.general && has(x.st.name))
                     .map(x => ({ label: x.st.name, sub: "Open site", go: () => gotoSiteSection(x.i) })));
                 const bills = [];
                 sites.forEach(st => {
