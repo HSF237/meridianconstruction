@@ -2042,7 +2042,7 @@
                         required</div>
                 </div>
                 <div class="fi" style="margin-bottom:10px">
-                    <label>Phone Number <span style="color:#C00000">*</span></label>
+                    <label>Phone Number <span id="addPartyPhoneStar" style="color:#C00000">*</span></label>
                     <input type="tel" id="addPartyPhone" placeholder="10-digit mobile number"
                         onkeydown="if(event.key==='Enter')confirmAddParty()">
                     <div id="addPartyPhoneErr" style="color:#C00000;font-size:11px;margin-top:3px;display:none">Phone
@@ -2055,7 +2055,7 @@
                     <div id="addPartyUPIErr" style="color:#C00000;font-size:11px;margin-top:3px;display:none"></div>
                 </div>
                 <div class="fi" style="margin-bottom:10px" id="addPartyPosWrap">
-                    <label>Position / Trade <span style="color:#888;font-weight:400">(optional)</span></label>
+                    <label>Category / Trade <span style="color:#888;font-weight:400">(optional)</span></label>
                     <input type="text" id="addPartyPos" placeholder="e.g. Mason, Carpenter, Electrician"
                         onkeydown="if(event.key==='Enter')confirmAddParty()">
                 </div>
@@ -2141,6 +2141,32 @@
         </div>
 
         <!-- Pay supplier: pick supplier, pick invoice, pay outstanding -->
+        <div class="modal-bg" id="payWkModal">
+            <div class="modal" style="width:520px;max-height:90vh;overflow:auto">
+                <h3>Pay Worker</h3>
+                <div class="fi" style="margin-bottom:10px"><label>Worker</label>
+                    <div style="display:flex;gap:4px"><input type="text" id="pw-worker" list="pw-dl" placeholder="Select or add worker" autocomplete="off" style="flex:1"><datalist id="pw-dl"></datalist><button class="btn btn-blue" style="font-size:11px;padding:5px 9px;white-space:nowrap" onclick="openAddPartyModal('worker',-1)">+ New</button></div></div>
+                <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="fi"><label>Site / Work</label><select id="pw-site" onchange="pwCats()"></select></div>
+                    <div class="fi"><label>Category</label><select id="pw-cat"></select></div>
+                </div>
+                <div class="form-row" style="grid-template-columns:1fr 1fr 1fr;gap:10px">
+                    <div class="fi"><label>Date</label><input type="date" id="pw-date"></div>
+                    <div class="fi"><label>Days <span style="color:#888;font-weight:400">(optional)</span></label><input type="number" id="pw-days" min="0" step="0.5" placeholder="e.g. 6"></div>
+                    <div class="fi"><label>Amount (&#8377;)</label><input type="number" id="pw-amt" min="0" step="0.01" placeholder="0"></div>
+                </div>
+                <div class="form-row" style="grid-template-columns:1fr;gap:10px">
+                    <div class="fi"><label>Payment mode</label><select id="pw-method"></select></div>
+                    <div class="fi"><label>Description <span style="color:#888;font-weight:400">(optional)</span></label><input type="text" id="pw-desc" placeholder="e.g. Plastering work, 6 days" onkeydown="if(event.key==='Enter')saveWorkerPayment()"></div>
+                </div>
+                <div style="font-size:11px;color:#666;margin:2px 0 4px">Saved as a paid entry for this worker (no pending balance). Pick "General — no site" if it is not for a particular site.</div>
+                <div style="display:flex;gap:8px;margin-top:12px">
+                    <button class="btn btn-green" style="flex:1" onclick="saveWorkerPayment()">&#10003; Record Payment</button>
+                    <button class="btn btn-grey" onclick="closeModal('payWkModal')">Cancel</button>
+                </div>
+            </div>
+        </div>
+
         <div class="modal-bg" id="supPayModal">
             <div class="modal" style="width:600px;max-height:88vh;overflow:auto">
                 <h3 id="supPayTitle">Payments</h3>
@@ -3371,7 +3397,7 @@
     </div>
     <div class="form-row" style="grid-template-columns:repeat(10,1fr)">
       <div class="fi"><label>Date</label><input type="date" id="md-${i}"></div>
-      <div class="fi"><label>Supplier</label><div style="display:flex;gap:4px"><input type="text" id="mdt-${i}" list="sup-dl-${i}" placeholder="Select or add supplier" autocomplete="off" style="flex:1"><datalist id="sup-dl-${i}">${vendors.map(v => `<option value="${esc(v.name)}">`).join("")}</datalist><button class="btn btn-blue" style="font-size:11px;padding:5px 9px;white-space:nowrap;flex-shrink:0" onclick="openAddPartyModal('vendor',${i})">+ New</button></div></div>
+      <div class="fi"><label>Supplier</label><div style="display:flex;gap:4px"><input type="text" id="mdt-${i}" list="sup-dl-${i}" placeholder="Supplier (optional)" autocomplete="off" style="flex:1"><datalist id="sup-dl-${i}">${vendors.map(v => `<option value="${esc(v.name)}">`).join("")}</datalist><button class="btn btn-blue" style="font-size:11px;padding:5px 9px;white-space:nowrap;flex-shrink:0" onclick="openAddPartyModal('vendor',${i})">+ New</button></div></div>
       <div class="fi"><label>Material</label><input type="text" id="mitem-${i}" value="${esc(cat)}" placeholder="Material"></div>
       <div class="fi"><label>Qty</label><input type="text" id="mqty-${i}" placeholder="e.g. 10 bags"></div>
       <div class="fi"><label>Bill No</label><input type="text" id="mbn-${i}" placeholder="Bill / Invoice"></div>
@@ -3405,10 +3431,9 @@
             function addMat(i, cat) {
                 const d = val("md-" + i), dt = val("mdt-" + i), item = val("mitem-" + i), qty = val("mqty-" + i), bn = val("mbn-" + i), vn = val("mvn-" + i), a = num("ma-" + i), p = num("mp-" + i);
                 if (!a) { notif("Enter an amount"); return; }
-                if (!dt) { notif("Select or add a supplier first"); return; }
-                const supplier = vendors.find(v => v.name.toLowerCase() === dt.toLowerCase());
-                if (!supplier) { notif("Unknown supplier — use + New to add them with contact details"); return; }
-                const detName = supplier.name;
+                const supplier = dt ? vendors.find(v => v.name.toLowerCase() === dt.toLowerCase()) : null;
+                if (dt && !supplier) { notif("Unknown supplier — use + New to add them, or clear the box to save without a supplier"); return; }
+                const detName = supplier ? supplier.name : "";
                 if (!sites[i].mat[cat]) sites[i].mat[cat] = [];
                 const initPmts = p > 0 ? [{ date: d || new Date().toISOString().slice(0, 10), amount: p, note: "Initial" }] : [];
                 sites[i].mat[cat].push({ date: d, det: detName, item: item || cat, qty, bill: bn, voucher: vn, amt: a, paid: p, payments: initPmts });
@@ -4012,6 +4037,7 @@
                 document.getElementById("addPartyOpen").value = "";
                 document.getElementById("addPartyPos").value = "";
                 document.getElementById("addPartyPosWrap").style.display = type === "vendor" ? "none" : "";
+                document.getElementById("addPartyPhoneStar").style.display = type === "vendor" ? "" : "none";
                 document.getElementById("addPartyOpenWrap").style.display = type === "vendor" ? "" : "none";
                 document.getElementById("addPartyNameErr").textContent = "Name is required";
                 document.getElementById("addPartyNameErr").style.display = "none";
@@ -4029,7 +4055,7 @@
                 let valid = true;
                 if (!name) { document.getElementById("addPartyNameErr").style.display = "block"; document.getElementById("addPartyName").focus(); valid = false; }
                 else document.getElementById("addPartyNameErr").style.display = "none";
-                if (!phone) { document.getElementById("addPartyPhoneErr").style.display = "block"; if (valid) { document.getElementById("addPartyPhone").focus(); valid = false; } }
+                if (!phone && addPartyCtx.type === "vendor") { document.getElementById("addPartyPhoneErr").style.display = "block"; if (valid) { document.getElementById("addPartyPhone").focus(); valid = false; } }
                 else document.getElementById("addPartyPhoneErr").style.display = "none";
                 document.getElementById("addPartyUPIErr").style.display = "none";
                 if (!valid) return;
@@ -4053,6 +4079,8 @@
                 if (inp) inp.value = name;
                 if (dl) { const opt = document.createElement("option"); opt.value = name; dl.appendChild(opt); }
                 closeModal("addPartyModal");
+                const pwi = document.getElementById("pw-worker");
+                if (type === "worker" && pwi && document.getElementById("payWkModal").classList.contains("open")) { pwi.value = name; pwFillDl(); }
                 if (siteIdx === -1) { if (type === "vendor") renderVendors(); else renderLabours(); }
                 notif(name + " added — contact details saved");
             }
@@ -4394,7 +4422,7 @@
                 const label = type === "vendor" ? "&#128722; Supplier Ledger &amp; Payables" : "&#128119; Worker Ledger &amp; Payables";
                 const detailCols = type === "vendor"
                     ? `<th>Date</th><th>Site</th><th>Material</th><th>Bill No</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th><th>Method</th><th style="width:110px">Action</th>`
-                    : `<th>Date</th><th>Site</th><th>Category</th><th>Voucher</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th>`;
+                    : `<th>Date</th><th>Site</th><th>Category</th><th>Voucher</th><th>Details</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th>`;
                 const list = buildPartyMap(type);
                 const F = type === "vendor" ? vsFilters : wkFilters;
                 const siteIdx = (F.site !== "" && F.site != null) ? parseInt(F.site) : -1;
@@ -4433,7 +4461,9 @@
                 const grandPending = filtered.reduce((a, p) => a + balOf(p), 0);
                 const addBtn = isV ? `<button class="btn btn-blue" style="font-size:11px;padding:4px 10px" onclick="openBillModal({})" title="Add a bill for any supplier">&#128196; Add Bill</button>
                     <button class="btn btn-blue" style="font-size:11px;padding:4px 10px" onclick="openPaySupplier()" title="Pay a supplier against a specific invoice">&#128242; Pay Supplier</button>
-                    <button class="btn btn-green" style="font-size:11px;padding:4px 10px" onclick="openAddPartyModal('vendor',-1)">+ Add Supplier</button>` : "";
+                    <button class="btn btn-green" style="font-size:11px;padding:4px 10px" onclick="openAddPartyModal('vendor',-1)">+ Add Supplier</button>`
+                    : `<button class="btn btn-blue" style="font-size:11px;padding:4px 10px" onclick="openPayWorker()" title="Record a direct payment made to a worker">&#128181; Pay Worker</button>
+                    <button class="btn btn-green" style="font-size:11px;padding:4px 10px" onclick="openAddPartyModal('worker',-1)">+ Add Worker</button>`;
                 let html = `<div class="dash-tbl-wrap">
                   <div class="dash-tbl-hdr"><span>${label}</span><span style="display:flex;gap:6px">${addBtn}<button class="btn btn-grey" style="font-size:11px;padding:4px 10px" onclick="window.print()">&#128424; Print</button></span></div>
                   <div class="pf-bar">
@@ -4468,9 +4498,9 @@
                         const dtRows = p.entries.length
                             ? p.entries.map(e => type === "vendor"
                                 ? `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.siteName)}</td><td>${esc(e.item || e.cat)}</td><td>${esc(e.bill) || '-'}</td><td class="r">${fmt(e.amt)}</td><td class="r">${fmt(e.paid || 0)}</td><td class="r">${fmt(e.pending)}</td><td>${methodPill(e)}</td><td style="white-space:nowrap">${attBtn(e)}<button class="edit-btn" onclick="openBillModal({edit:{siteIdx:${e.siteIdx},cat:'${jsq(e.cat)}',idx:${e.entIdx}}})" title="Edit bill">&#9998;</button>${(e.pending || 0) > 0.005 ? ` <button class="btn btn-blue" style="padding:2px 8px;font-size:10px" onclick="openPayBill(${e.siteIdx},'${jsq(e.cat)}',${e.entIdx})" title="Record part payment">+ Pay</button>` : `<span style="color:#1D9E75;font-size:11px" title="Fully paid">&#10003;</span>`}</td></tr>`
-                                : `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.siteName)}</td><td>${esc(e.cat)}</td><td>${esc(e.voucher) || '-'}</td><td class="r">${fmt(e.amt)}</td><td class="r">${fmt(e.paid || 0)}</td><td class="r">${fmt(e.pending)}</td></tr>`
+                                : `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.siteName)}</td><td>${esc(e.cat)}</td><td>${esc(e.voucher) || '-'}</td><td style="font-size:11px">${e.days ? esc(e.days) + " day" + (e.days == 1 ? "" : "s") + (e.desc ? " · " : "") : ""}${esc(e.desc || "")}${e.method ? `<div style="font-size:10px;color:#888">${esc(e.method)}</div>` : ""}</td><td class="r">${fmt(e.amt)}</td><td class="r">${fmt(e.paid || 0)}</td><td class="r">${fmt(e.pending)}</td></tr>`
                             ).join("")
-                            : `<tr class="empty-row"><td colspan="${type === "vendor" ? 9 : 7}">No entries</td></tr>`;
+                            : `<tr class="empty-row"><td colspan="${type === "vendor" ? 9 : 8}">No entries</td></tr>`;
                         html += `<tr style="cursor:pointer" onclick="togglePartyDetails('${type}',${idx},'${jsq(p.name)}')">
                           <td><strong>${esc(p.name)}</strong>${p.position ? `<div style="font-size:10px;color:#888">${esc(p.position)}</div>` : ""}</td>
                           <td style="font-size:11px;color:#888">${esc([...p.sites].join(", ")) || '-'}</td>
@@ -5201,6 +5231,45 @@
                 const amt = document.getElementById("ps-amt");
                 amt.value = x.pending;
                 amt.max = x.pending;
+            }
+
+            function pwFillDl() { document.getElementById("pw-dl").innerHTML = labourers.map(l => `<option value="${esc(l.name)}">`).join(""); }
+            function openPayWorker() {
+                pwFillDl();
+                document.getElementById("pw-worker").value = "";
+                document.getElementById("pw-site").innerHTML = `<option value="__gen">General — no site</option>` + sites.map((st, i) => st.general ? "" : `<option value="${i}">${esc(st.name)}</option>`).join("");
+                document.getElementById("pw-date").value = todayStr();
+                document.getElementById("pw-days").value = ""; document.getElementById("pw-amt").value = ""; document.getElementById("pw-desc").value = "";
+                document.getElementById("pw-method").innerHTML = payMethodOpts("Cash", false);
+                pwCats();
+                document.getElementById("payWkModal").classList.add("open");
+                setTimeout(() => document.getElementById("pw-worker").focus(), 50);
+            }
+            function pwCats() {
+                const v = document.getElementById("pw-site").value;
+                const st = v === "__gen" ? sites[genSiteIdx(false)] : sites[parseInt(v, 10)];
+                const cats = st ? st.labCats : DEF_LAB;
+                document.getElementById("pw-cat").innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+            }
+            function saveWorkerPayment() {
+                const name = val("pw-worker").trim(), amt = round2(num("pw-amt"));
+                if (!name) { notif("Select or add a worker first"); return; }
+                const worker = labourers.find(w => w.name.toLowerCase() === name.toLowerCase());
+                if (!worker) { notif("Unknown worker — use + New to add them first"); return; }
+                if (!amt) { notif("Enter the amount"); return; }
+                const date = val("pw-date") || todayStr(), method = val("pw-method") || "Cash", desc = val("pw-desc").trim();
+                const days = parseFloat(val("pw-days")) || 0, cat = val("pw-cat");
+                const v = document.getElementById("pw-site").value;
+                const si = v === "__gen" ? genSiteIdx(true) : parseInt(v, 10);
+                const st = sites[si];
+                if (!st.labCats.includes(cat)) st.labCats.push(cat);
+                if (!st.lab[cat]) st.lab[cat] = { daily: [], contract: null, scName: "", scDesc: "" };
+                const e = { date, part: worker.name, voucher: "", bill: "", amt, paid: amt, payments: [{ date, amount: amt, note: desc || "Direct payment", method }], method };
+                if (days) e.days = days; if (desc) e.desc = desc;
+                st.lab[cat].daily.push(e);
+                saveData(); closeModal("payWkModal");
+                renderLabours(); renderDash(); refreshDaybookPage(); if (typeof renderSites === "function") try { renderSites(); } catch (x) { }
+                notif("Paid " + fmt(amt) + " to " + worker.name + " (" + method + ")");
             }
 
             let supPayName = "";
