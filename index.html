@@ -1137,8 +1137,14 @@
             .dash-cards,
             #dashCards,
             .profit-edit-bar,
+            .items-toggle-btn,
+            .ss-bar,
             .site-hdr {
                 display: none !important
+            }
+
+            .bill-items-row {
+                display: table-row !important
             }
 
             .site-card {
@@ -1450,6 +1456,228 @@
         .etbl .edit-btn:hover {
             color: #2E75B6;
             transform: scale(1.2)
+        }
+
+        /* -- Nested modal stacking & Multi-item bill builder -- */
+        #addPartyModal,
+        #addCatModal {
+            z-index: 1600;
+        }
+
+        #pwdConfirmModal {
+            z-index: 1700;
+        }
+
+        .modal.bill-modal-wide {
+            width: 960px !important;
+            max-width: 96vw;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .bill-mode-seg {
+            display: inline-flex;
+            background: #EEF2F7;
+            border: 1px solid #D5DEE8;
+            border-radius: 7px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .bill-mode-seg button {
+            border: none;
+            background: transparent;
+            color: #556677;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .bill-mode-seg button.on {
+            background: #1A3C5E;
+            color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+        }
+
+        .bill-tax-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #F6F9FC;
+            border: 1px solid #DCE5F0;
+            border-radius: 7px;
+            padding: 7px 11px;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+        .gst-chip {
+            border: 1px solid #B5C7DC;
+            background: #fff;
+            color: #1A3C5E;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .gst-chip:hover {
+            background: #E6F1FB;
+        }
+
+        .bill-items-wrap {
+            max-height: 38vh;
+            overflow: auto;
+            border: 1px solid #D5DEE8;
+            border-radius: 7px;
+            background: #fff;
+        }
+
+        .bill-items-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .bill-items-tbl thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #1A3C5E;
+            color: #fff;
+            padding: 6px 6px;
+            font-weight: 600;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .bill-items-tbl thead th.r {
+            text-align: right;
+        }
+
+        .bill-items-tbl td {
+            padding: 4px 5px;
+            border-bottom: 1px solid #EEF2F6;
+            vertical-align: middle;
+        }
+
+        .bill-items-tbl input {
+            width: 100%;
+            padding: 5px 7px;
+            border: 1px solid #D0D7E0;
+            border-radius: 5px;
+            font-size: 11px;
+            font-family: Arial, sans-serif;
+            background: #fff;
+        }
+
+        .bill-items-tbl input:focus {
+            outline: none;
+            border-color: #2E75B6;
+            box-shadow: 0 0 0 2px rgba(46, 117, 182, .12);
+        }
+
+        .bill-items-tbl input.r {
+            text-align: right;
+            font-family: monospace;
+        }
+
+        .bill-totals-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+            padding: 9px 12px;
+            background: #F0F6FC;
+            border: 1px solid #C8DBEE;
+            border-radius: 7px;
+        }
+
+        .bill-totals-nums {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-left: auto;
+            font-size: 12px;
+            color: #334;
+        }
+
+        .bill-grand-pill {
+            background: #1A3C5E;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .items-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #E6F1FB;
+            color: #185FA5;
+            border: 1px solid #B5D4F4;
+            border-radius: 99px;
+            padding: 1px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .items-toggle-btn:hover {
+            background: #D0E5FA;
+        }
+
+        .bill-items-row td {
+            background: #F7FAFD !important;
+            padding: 8px 12px !important;
+        }
+
+        .bill-sub-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            background: #fff;
+            border: 1px solid #DDE6F0;
+            border-radius: 6px;
+        }
+
+        .bill-sub-tbl th {
+            background: #EEF3F8;
+            color: #1A3C5E;
+            padding: 4px 8px;
+            font-size: 10px;
+            text-align: left;
+            border-bottom: 1px solid #DDE6F0;
+        }
+
+        .bill-sub-tbl th.r,
+        .bill-sub-tbl td.r {
+            text-align: right;
+            font-family: monospace;
+        }
+
+        .bill-sub-tbl td {
+            padding: 4px 8px;
+            border-bottom: 1px solid #F2F5F9;
+        }
+
+        .party-exp-hint {
+            display: inline-block;
+            width: 14px;
+            color: #2E75B6;
+            font-size: 10px;
+            margin-right: 4px;
         }
 
         /* -- Password lock screen ---------------------- */
@@ -2073,11 +2301,22 @@
 
         <!-- Add / Edit Bill modal -->
         <div class="modal-bg" id="billModal">
-            <div class="modal" style="width:560px">
-                <h3 id="billTitle">Add Bill</h3>
-                <div class="fi" style="margin-bottom:10px">
-                    <label>Supplier</label>
-                    <select id="bl-sup" onchange="billSupChanged()"></select>
+            <div class="modal bill-modal-wide" id="billModalBox">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+                    <h3 id="billTitle" style="margin:0">Add Bill</h3>
+                    <div class="bill-mode-seg" id="bl-mode-bar">
+                        <button type="button" id="bl-mode-multi" class="on" onclick="setBillMode('multi')">&#129534; Multi-Item Invoice</button>
+                        <button type="button" id="bl-mode-simple" onclick="setBillMode('simple')">&#128196; Simple Lump-Sum</button>
+                    </div>
+                </div>
+                <div class="form-row" style="grid-template-columns:1.3fr 0.9fr 1.2fr 1fr;gap:8px">
+                    <div class="fi">
+                        <label>Supplier <span style="color:#888;font-weight:400">(optional)</span></label>
+                        <select id="bl-sup" onchange="billSupChanged()"></select>
+                    </div>
+                    <div class="fi"><label>Date</label><input type="date" id="bl-date"></div>
+                    <div class="fi"><label>Site</label><select id="bl-site" onchange="billSiteChanged()"></select></div>
+                    <div class="fi"><label>Category</label><select id="bl-cat" onchange="billCatChanged()"></select></div>
                 </div>
                 <div id="bl-new-sup" style="display:none;margin-bottom:10px">
                     <div class="form-row" style="grid-template-columns:2fr 1fr;gap:8px">
@@ -2085,36 +2324,87 @@
                         <div class="fi"><label>Phone <span style="color:#888;font-weight:400">(optional)</span></label><input type="tel" id="bl-ns-phone" placeholder="Mobile"></div>
                     </div>
                 </div>
-                <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px">
-                    <div class="fi"><label>Date</label><input type="date" id="bl-date"></div>
-                    <div class="fi"><label>Site</label><select id="bl-site" onchange="billSiteChanged()"></select></div>
+                <div class="form-row" style="grid-template-columns:1fr 1fr 1fr;gap:8px">
+                    <div class="fi"><label>Bill / Invoice No</label><input type="text" id="bl-bill" placeholder="e.g. INV-2041"></div>
+                    <div class="fi"><label>Voucher No <span style="color:#888;font-weight:400">(optional)</span></label>
+                        <div style="display:flex;gap:4px">
+                            <input type="text" id="bl-voucher" placeholder="Auto if blank on new" style="flex:1">
+                            <button type="button" class="btn btn-grey" style="font-size:11px;padding:5px 8px;white-space:nowrap" onclick="genBillVoucher()" title="Auto-generate voucher number">&#9881; Gen</button>
+                        </div>
+                    </div>
+                    <div class="fi" id="bl-new-cat" style="display:none"><label>New Category</label><input type="text" id="bl-nc-name" placeholder="e.g. Plumbing, Electrical, Paint"></div>
                 </div>
-                <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px">
-                    <div class="fi"><label>Category</label><select id="bl-cat" onchange="billCatChanged()"></select></div>
-                    <div class="fi" id="bl-new-cat" style="display:none"><label>New Category</label><input type="text" id="bl-nc-name" placeholder="e.g. Cement, Steel, Paint" onkeydown="if(event.key==='Enter')saveBill()"></div>
+
+                <!-- MULTI-ITEM INVOICE BUILDER -->
+                <div id="bl-multi-box" style="margin-bottom:10px">
+                    <div class="bill-tax-bar">
+                        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:#1A3C5E;margin:0">
+                            <input type="checkbox" id="bl-tax-on" onchange="billToggleTax()" style="width:15px;height:15px;cursor:pointer">
+                            Enable Tax (GST)
+                        </label>
+                        <div id="bl-tax-opts" style="display:none;align-items:center;gap:6px;flex-wrap:wrap">
+                            <span style="color:#556">Default GST %:</span>
+                            <input type="number" id="bl-gst-def" value="18" min="0" max="100" step="0.1" style="width:58px;padding:3px 6px;border:1px solid #B5C7DC;border-radius:5px;font-size:11px;text-align:right">
+                            <button type="button" class="gst-chip" onclick="billSetDefaultGst(5)">5%</button>
+                            <button type="button" class="gst-chip" onclick="billSetDefaultGst(12)">12%</button>
+                            <button type="button" class="gst-chip" onclick="billSetDefaultGst(18)">18%</button>
+                            <button type="button" class="gst-chip" onclick="billSetDefaultGst(28)">28%</button>
+                            <button type="button" class="btn btn-outline" style="font-size:10px;padding:2px 8px" onclick="billApplyGstAll()">Apply to all rows</button>
+                        </div>
+                        <span style="margin-left:auto;color:#667;font-size:10px">Enter all items from the same invoice under one bill</span>
+                    </div>
+                    <div class="bill-items-wrap">
+                        <table class="bill-items-tbl">
+                            <thead>
+                                <tr>
+                                    <th style="width:28px">#</th>
+                                    <th style="width:22%">Item / Material</th>
+                                    <th>Description <span style="font-weight:400;opacity:.8">(size, brand, spec)</span></th>
+                                    <th class="r" style="width:76px">Qty</th>
+                                    <th class="r" style="width:92px">Rate (&#8377;)</th>
+                                    <th class="r bl-gst-col" style="width:68px;display:none">GST %</th>
+                                    <th class="r" style="width:105px">Total (&#8377;)</th>
+                                    <th style="width:28px"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="bl-items-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="bill-totals-bar">
+                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                            <button type="button" class="btn btn-blue" style="font-size:11px;padding:4px 10px" onclick="billAddItemRow(1,true)">+ Add Item</button>
+                            <button type="button" class="btn btn-outline" style="font-size:11px;padding:4px 9px" onclick="billAddItemRow(5,false)">+ 5 Rows</button>
+                        </div>
+                        <div class="bill-totals-nums" id="bl-totals-box"></div>
+                    </div>
                 </div>
-                <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px">
-                    <div class="fi"><label>Bill / Invoice No</label><input type="text" id="bl-bill" placeholder="e.g. INV-2041" onkeydown="if(event.key==='Enter')saveBill()"></div>
-                    <div class="fi"><label>Material / Description</label><input type="text" id="bl-item" placeholder="e.g. Cement 50kg bags" onkeydown="if(event.key==='Enter')saveBill()"></div>
+
+                <!-- SIMPLE LUMP-SUM BILL -->
+                <div id="bl-simple-box" style="display:none">
+                    <div class="form-row" style="grid-template-columns:1fr 1.2fr;gap:10px">
+                        <div class="fi"><label>Material / Item</label><input type="text" id="bl-item" placeholder="e.g. Cement 50kg bags" onkeydown="if(event.key==='Enter')saveBill()"></div>
+                        <div class="fi"><label>Description <span style="color:#888;font-weight:400">(optional)</span></label><input type="text" id="bl-desc" placeholder="e.g. OPC 53 grade / PVC 4 inch" onkeydown="if(event.key==='Enter')saveBill()"></div>
+                    </div>
+                    <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px">
+                        <div class="fi"><label>Qty <span style="color:#888;font-weight:400">(optional)</span></label><input type="text" id="bl-qty" placeholder="e.g. 50 bags" onkeydown="if(event.key==='Enter')saveBill()"></div>
+                        <div class="fi"><label>Total (&#8377;)</label><input type="number" id="bl-amt" min="0" step="0.01" placeholder="0" oninput="billCalcRem()" onkeydown="if(event.key==='Enter')saveBill()"></div>
+                    </div>
                 </div>
-                <div class="form-row" style="grid-template-columns:1fr 1fr 1.2fr;gap:10px">
-                    <div class="fi"><label>Qty <span style="color:#888;font-weight:400">(optional)</span></label><input type="text" id="bl-qty" placeholder="e.g. 50 bags" onkeydown="if(event.key==='Enter')saveBill()"></div>
-                    <div class="fi"><label>Total (&#8377;)</label><input type="number" id="bl-amt" min="0" step="0.01" placeholder="0" oninput="billCalcRem()" onkeydown="if(event.key==='Enter')saveBill()"></div>
+
+                <div class="form-row" style="grid-template-columns:1.2fr 1fr 1fr;gap:10px">
                     <div class="fi"><label>Paid now (&#8377;)</label>
                         <div style="display:flex;gap:4px">
-                            <input type="number" id="bl-paid" min="0" step="0.01" placeholder="0" oninput="billCalcRem()" onkeydown="if(event.key==='Enter')saveBill()" style="flex:1">
+                            <input type="number" id="bl-paid" min="0" step="0.01" placeholder="0" oninput="billPaidInput()" onkeydown="if(event.key==='Enter')saveBill()" style="flex:1">
                             <button type="button" class="btn btn-outline" style="font-size:10px;padding:4px 8px;white-space:nowrap" onclick="billPayFull()" title="Set paid = total">Full</button>
                         </div>
                     </div>
-                </div>
-                <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px">
                     <div class="fi"><label>Payment method</label><select id="bl-method"></select></div>
                     <div class="fi"><label>Remaining to pay (&#8377;)</label><input type="number" id="bl-rem" readonly placeholder="0"></div>
                 </div>
                 <div class="fi" id="bl-att" style="margin:6px 0 8px"></div>
-                <div style="font-size:11px;color:#666;margin:2px 0 4px">Pay part now (e.g. half) and the rest later — the remaining amount shows as <strong>Pending</strong>. Leave Paid as 0 for a credit bill.</div>
+                <div style="font-size:11px;color:#666;margin:2px 0 4px">Pay part now or click <strong>Full</strong> — any unpaid balance shows as <strong>Pending</strong>. Leave Paid as 0 for a credit bill.</div>
                 <div style="display:flex;gap:8px;margin-top:12px">
-                    <button class="btn btn-green" style="flex:1" onclick="saveBill()">&#10003; Save Bill</button>
+                    <button class="btn btn-green" style="flex:1" id="bl-save-btn" onclick="saveBill()">&#10003; Save Bill</button>
                     <button class="btn btn-grey" onclick="closeModal('billModal')">Cancel</button>
                 </div>
             </div>
@@ -2140,28 +2430,46 @@
             </div>
         </div>
 
-        <!-- Pay supplier: pick supplier, pick invoice, pay outstanding -->
+        <!-- Pay / Edit Worker Entry modal -->
         <div class="modal-bg" id="payWkModal">
-            <div class="modal" style="width:520px;max-height:90vh;overflow:auto">
-                <h3>Pay Worker</h3>
+            <div class="modal" style="width:560px;max-height:90vh;overflow:auto">
+                <h3 id="pw-title">Pay Worker</h3>
                 <div class="fi" style="margin-bottom:10px"><label>Worker</label>
-                    <div style="display:flex;gap:4px"><input type="text" id="pw-worker" list="pw-dl" placeholder="Select or add worker" autocomplete="off" style="flex:1"><datalist id="pw-dl"></datalist><button class="btn btn-blue" style="font-size:11px;padding:5px 9px;white-space:nowrap" onclick="openAddPartyModal('worker',-1)">+ New</button></div></div>
+                    <div style="display:flex;gap:4px"><input type="text" id="pw-worker" list="pw-dl" placeholder="Select or add worker" autocomplete="off" style="flex:1"><datalist id="pw-dl"></datalist><button type="button" class="btn btn-blue" style="font-size:11px;padding:5px 9px;white-space:nowrap" onclick="openAddPartyModal('worker',-1)">+ New</button></div></div>
                 <div class="form-row" style="grid-template-columns:1fr 1fr;gap:10px">
                     <div class="fi"><label>Site / Work</label><select id="pw-site" onchange="pwCats()"></select></div>
-                    <div class="fi"><label>Category</label><select id="pw-cat"></select></div>
+                    <div class="fi"><label>Category</label><select id="pw-cat" onchange="pwCatChanged()"></select></div>
                 </div>
-                <div class="form-row" style="grid-template-columns:1fr 1fr 1fr;gap:10px">
+                <div class="fi" id="pw-new-cat" style="display:none;margin-bottom:10px">
+                    <label>New Category</label><input type="text" id="pw-nc-name" placeholder="e.g. Masonry, Painting, Electrical">
+                </div>
+                <div class="form-row" style="grid-template-columns:1fr 0.7fr 1fr 1fr;gap:8px">
                     <div class="fi"><label>Date</label><input type="date" id="pw-date"></div>
-                    <div class="fi"><label>Days <span style="color:#888;font-weight:400">(optional)</span></label><input type="number" id="pw-days" min="0" step="0.5" placeholder="e.g. 6"></div>
-                    <div class="fi"><label>Amount (&#8377;)</label><input type="number" id="pw-amt" min="0" step="0.01" placeholder="0"></div>
+                    <div class="fi"><label>Days <span style="color:#888;font-weight:400">(opt)</span></label><input type="number" id="pw-days" min="0" step="0.5" placeholder="e.g. 6"></div>
+                    <div class="fi"><label>Voucher No <span style="color:#888;font-weight:400">(opt)</span></label>
+                        <div style="display:flex;gap:3px"><input type="text" id="pw-voucher" placeholder="VCH-..." style="flex:1"><button type="button" class="btn btn-grey" style="font-size:10px;padding:4px 6px" onclick="genPwVoucher()" title="Generate voucher number">&#9881;</button></div>
+                    </div>
+                    <div class="fi"><label>Bill No <span style="color:#888;font-weight:400">(opt)</span></label>
+                        <div style="display:flex;gap:3px"><input type="text" id="pw-bill" placeholder="BILL-..." style="flex:1"><button type="button" class="btn btn-grey" style="font-size:10px;padding:4px 6px" onclick="genPwBill()" title="Generate bill number">&#9881;</button></div>
+                    </div>
                 </div>
-                <div class="form-row" style="grid-template-columns:1fr;gap:10px">
+                <div class="form-row" style="grid-template-columns:1fr 1.2fr 0.9fr;gap:8px">
+                    <div class="fi"><label>Total Amount (&#8377;)</label><input type="number" id="pw-amt" min="0" step="0.01" placeholder="0" oninput="pwAmtChanged()"></div>
+                    <div class="fi"><label>Paid (&#8377;)</label>
+                        <div style="display:flex;gap:4px">
+                            <input type="number" id="pw-paid" min="0" step="0.01" placeholder="0" oninput="pwPaidInput()" style="flex:1">
+                            <button type="button" class="btn btn-outline" style="font-size:10px;padding:4px 7px;white-space:nowrap" onclick="pwPayFull()" title="Set paid = total">Full</button>
+                        </div>
+                    </div>
+                    <div class="fi"><label>Pending (&#8377;)</label><input type="number" id="pw-rem" readonly placeholder="0"></div>
+                </div>
+                <div class="form-row" style="grid-template-columns:1fr 1.6fr;gap:10px">
                     <div class="fi"><label>Payment mode</label><select id="pw-method"></select></div>
                     <div class="fi"><label>Description <span style="color:#888;font-weight:400">(optional)</span></label><input type="text" id="pw-desc" placeholder="e.g. Plastering work, 6 days" onkeydown="if(event.key==='Enter')saveWorkerPayment()"></div>
                 </div>
-                <div style="font-size:11px;color:#666;margin:2px 0 4px">Saved as a paid entry for this worker (no pending balance). Pick "General — no site" if it is not for a particular site.</div>
+                <div id="pw-hint" style="font-size:11px;color:#666;margin:2px 0 4px">Saved as a paid entry for this worker (no pending balance). Pick "General — no site" if it is not for a particular site.</div>
                 <div style="display:flex;gap:8px;margin-top:12px">
-                    <button class="btn btn-green" style="flex:1" onclick="saveWorkerPayment()">&#10003; Record Payment</button>
+                    <button class="btn btn-green" style="flex:1" id="pw-save-btn" onclick="saveWorkerPayment()">&#10003; Record Payment</button>
                     <button class="btn btn-grey" onclick="closeModal('payWkModal')">Cancel</button>
                 </div>
             </div>
@@ -2654,6 +2962,9 @@
             }
             function jsq(s) {
                 return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n").replace(/\r/g, "");
+            }
+            function attrJs(s) {
+                return esc(jsq(s));
             }
 
             // -- NAVIGATION --
@@ -3250,9 +3561,18 @@
             function siteApplyQ(i) {
                 const sb = document.getElementById("sb-" + i); if (!sb) return;
                 const q = (siteQ[i] || "").trim().toLowerCase();
-                const rows = [...sb.querySelectorAll(".sec-panel.on .tbl-wrap tbody tr")].filter(r => !r.classList.contains("sub-row") && !r.classList.contains("empty-row"));
+                const allRows = [...sb.querySelectorAll(".sec-panel.on .tbl-wrap > table > tbody > tr")];
+                const rows = allRows.filter(r => !r.classList.contains("sub-row") && !r.classList.contains("empty-row") && !r.classList.contains("bill-items-row"));
                 let shown = 0;
-                rows.forEach(r => { const ok = !q || r.textContent.toLowerCase().includes(q); r.style.display = ok ? "" : "none"; if (ok) shown++; });
+                rows.forEach(r => {
+                    const next = r.nextElementSibling;
+                    const hasSub = next && next.classList.contains("bill-items-row");
+                    const matchText = (r.textContent + (hasSub ? " " + next.textContent : "")).toLowerCase();
+                    const ok = !q || matchText.includes(q);
+                    r.style.display = ok ? "" : "none";
+                    if (hasSub && !ok) next.style.display = "none";
+                    if (ok) shown++;
+                });
                 const c = document.getElementById("ssc-" + i);
                 if (c) c.textContent = q ? (shown ? `Showing ${shown} of ${rows.length} entries (totals below cover all entries)` : "No matching entries") : "";
             }
@@ -3378,6 +3698,39 @@
                 saveData(); refreshBody(i, "addwork"); refreshHdr(i); renderDash(); notif("Additional work added");
             }
 
+            function toggleBillItemsRow(id, btn) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const show = el.style.display === "none";
+                el.style.display = show ? "table-row" : "none";
+                if (btn) btn.innerHTML = btn.innerHTML.replace(/^[\u25B8\u25BE▸▾]/, show ? "&#9662;" : "&#9656;");
+            }
+
+            function billItemsTableHtml(r) {
+                const items = Array.isArray(r && r.items) ? r.items : [];
+                if (!items.length) return "";
+                const hasTax = !!r.taxEnabled;
+                const sub = r.subTotal != null ? r.subTotal : items.reduce((a, it) => a + (it.base != null ? it.base : round2((parseFloat(it.qty) || 0) * (parseFloat(it.rate) || 0))), 0);
+                const tax = r.taxTotal != null ? r.taxTotal : items.reduce((a, it) => a + (it.taxAmt || 0), 0);
+                const rows = items.map((it, idx) => `<tr>
+                    <td class="muted">${idx + 1}</td>
+                    <td><strong>${esc(it.name || "-")}</strong></td>
+                    <td style="color:#555">${esc(it.desc || "-")}</td>
+                    <td class="r">${esc(it.qty)}</td>
+                    <td class="r">${fmt(it.rate)}</td>
+                    ${hasTax ? `<td class="r">${it.gstPct || 0}%</td>` : ""}
+                    <td class="r"><strong>${fmt(it.total)}</strong></td>
+                </tr>`).join("");
+                const cols = hasTax ? 6 : 5;
+                return `<table class="bill-sub-tbl">
+                    <thead><tr><th style="width:28px">#</th><th>Item / Material</th><th>Description</th><th class="r">Qty</th><th class="r">Rate</th>${hasTax ? '<th class="r">GST %</th>' : ''}<th class="r">Total</th></tr></thead>
+                    <tbody>${rows}
+                      ${hasTax ? `<tr><td colspan="${cols}" class="r" style="color:#556">Subtotal (Excl. GST)</td><td class="r">${fmt(sub)}</td></tr><tr><td colspan="${cols}" class="r" style="color:#556">GST / Tax</td><td class="r">${fmt(tax)}</td></tr>` : ""}
+                      <tr style="background:#F0F6FC"><td colspan="${cols}" class="r"><strong>Bill Total (${items.length} item${items.length === 1 ? "" : "s"})</strong></td><td class="r"><strong>${fmt(r.amt)}</strong></td></tr>
+                    </tbody>
+                </table>`;
+            }
+
             // -- MATERIALS --
             function matHTML(i) {
                 const s = sites[i];
@@ -3391,10 +3744,13 @@
     <div class="print-header"><h2>${esc(s.name)} - Materials: ${esc(cat)}</h2><p>Meridian Construction Company</p></div>
     <div class="sec-toolbar">
       <div class="cat-tabs">
-        ${s.matCats.map(c => `<div class="ctab${cat === c ? " on" : ""}" onclick="setCat(${i},'m','${jsq(c)}')">${esc(c)}<button class="rm" onclick="event.stopPropagation();removeCat(${i},'mat','${jsq(c)}')" title="Remove">&#10005;</button></div>`).join("")}
+        ${s.matCats.map(c => `<div class="ctab${cat === c ? " on" : ""}" onclick="setCat(${i},'m','${attrJs(c)}')">${esc(c)}<button class="rm" onclick="event.stopPropagation();removeCat(${i},'mat','${attrJs(c)}')" title="Remove">&#10005;</button></div>`).join("")}
         <div class="add-cat-btn" onclick="openAddCat(${i},'mat')">+ Add</div>
       </div>
-      <button class="btn btn-grey" style="font-size:11px;padding:5px 10px" onclick="printSec(${i},'mat')">&#128424; Print</button>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-green" style="font-size:11px;padding:5px 12px" onclick="openSiteBillModal(${i},'${attrJs(cat)}')" title="Add a single invoice with multiple items, descriptions, qty, rate &amp; optional GST">&#129534; + Multi-Item Bill</button>
+        <button class="btn btn-grey" style="font-size:11px;padding:5px 10px" onclick="printSec(${i},'mat')">&#128424; Print</button>
+      </div>
     </div>
     <div class="form-row" style="grid-template-columns:repeat(10,1fr)">
       <div class="fi"><label>Date</label><input type="date" id="md-${i}"></div>
@@ -3406,7 +3762,7 @@
       <div class="fi"><label>Total</label><input type="number" id="ma-${i}" placeholder="0" min="0" oninput="updMatPending(${i})"></div>
       <div class="fi"><label>Paid</label><input type="number" id="mp-${i}" placeholder="0" min="0" oninput="updMatPending(${i})"></div>
       <div class="fi"><label>Pending</label><input type="number" id="mrem-${i}" placeholder="0" readonly></div>
-      <div class="fi" style="display:flex;align-items:flex-end"><button class="btn btn-blue" style="width:100%" onclick="addMat(${i},'${jsq(cat)}')">+ Add</button></div>
+      <div class="fi" style="display:flex;align-items:flex-end"><button class="btn btn-blue" style="width:100%" onclick="addMat(${i},'${attrJs(cat)}')">+ Add</button></div>
     </div>
     <div class="tbl-wrap"><table class="etbl">
       <thead><tr><th>#</th><th>Date</th><th>Vendor</th><th>Material</th><th>Qty</th><th>Bill No</th><th>Voucher No</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th><th></th></tr></thead>
@@ -3414,10 +3770,17 @@
         ${rows.length === 0 ? `<tr class="empty-row"><td colspan="11">No ${esc(cat)} entries yet</td></tr>` : ""}
         ${rows.map((r, j) => {
                     const pending = (r.amt || 0) - (r.paid || 0);
-                    return `<tr>
-              <td class="muted">${j + 1}</td><td>${fmtDate(r.date)}</td><td>${esc(r.det) || "-"}</td><td>${esc(r.item || cat)}</td><td class="muted">${esc(r.qty) || "-"}</td><td class="muted">${esc(r.bill) || "-"}</td><td class="muted">${esc(r.voucher) || "-"}</td><td class="r">${fmt(r.amt)}</td><td class="r" style="color:#1D9E75">${fmt(r.paid || 0)}</td><td class="r" style="color:${pending > 0 ? '#BA7517' : '#1D9E75'}">${pending > 0 ? fmt(pending) : 'Paid'}</td>
-              <td style="white-space:nowrap">${attBtn(r)}<button class="edit-btn" onclick="openEditEntry(${i},'mat-${jsq(cat)}',${j},'${jsq(cat)}')" title="Edit">&#9998;</button><button class="del-btn" onclick="delEntry(${i},'mat-${jsq(cat)}',${j})">&#10005;</button></td>
+                    const hasItems = Array.isArray(r.items) && r.items.length > 0;
+                    const rowSubId = `bmi-${i}-${catIdx}-${j}`;
+                    const matCell = hasItems
+                        ? `<strong>${esc(r.item || cat)}</strong><button type="button" class="items-toggle-btn" onclick="toggleBillItemsRow('${rowSubId}',this)" title="Show / hide invoice items">&#9656; ${r.items.length} item${r.items.length === 1 ? "" : "s"}</button>${r.taxEnabled ? `<div style="font-size:10px;color:#556">Sub ${fmt(r.subTotal || 0)} + GST ${fmt(r.taxTotal || 0)}</div>` : ""}`
+                        : `${esc(r.item || cat)}${r.desc ? `<div style="font-size:10px;color:#666">${esc(r.desc)}</div>` : ""}`;
+                    const mainRow = `<tr class="main-entry-row">
+              <td class="muted">${j + 1}</td><td>${fmtDate(r.date)}</td><td>${esc(r.det) || "-"}</td><td>${matCell}</td><td class="muted">${esc(r.qty) || "-"}</td><td class="muted">${esc(r.bill) || "-"}</td><td class="muted">${esc(r.voucher) || "-"}</td><td class="r">${fmt(r.amt)}</td><td class="r" style="color:#1D9E75">${fmt(r.paid || 0)}</td><td class="r" style="color:${pending > 0 ? '#BA7517' : '#1D9E75'}">${pending > 0 ? fmt(pending) : 'Paid'}</td>
+              <td style="white-space:nowrap">${attBtn(r)}<button class="edit-btn" onclick="openEditEntry(${i},'mat-${attrJs(cat)}',${j},'${attrJs(cat)}')" title="Edit">&#9998;</button><button class="del-btn" onclick="delEntry(${i},'mat-${attrJs(cat)}',${j})" title="Delete">&#10005;</button></td>
             </tr>`;
+                    const subRow = hasItems ? `<tr id="${rowSubId}" class="bill-items-row" style="display:none"><td colspan="11">${billItemsTableHtml(r)}</td></tr>` : "";
+                    return mainRow + subRow;
                 }).join("")}
         ${rows.length > 0 ? `<tr class="sub-row"><td colspan="7">Sub Total - ${esc(cat)}</td><td class="r">${fmt(sub)}</td><td class="r">${fmt(paidSub)}</td><td class="r">${fmt(sub - paidSub)}</td><td></td></tr>` : ""}
       </tbody>
@@ -3482,7 +3845,7 @@
     <div class="print-header"><h2>${esc(s.name)} - Labour: ${esc(cat)}</h2><p>Meridian Construction Company</p></div>
     <div class="sec-toolbar">
       <div class="cat-tabs">
-        ${s.labCats.map(c => { const hsc = s.lab[c] && s.lab[c].contract !== null; return `<div class="ctab${cat === c ? " on" : ""}" onclick="setCat(${i},'l','${jsq(c)}')">${esc(c)}${hsc ? '<span class="sc-pill" style="font-size:9px">SC</span>' : ''}<button class="rm" onclick="event.stopPropagation();removeCat(${i},'lab','${jsq(c)}')" title="Remove">&#10005;</button></div>`; }).join("")}
+        ${s.labCats.map(c => { const hsc = s.lab[c] && s.lab[c].contract !== null; return `<div class="ctab${cat === c ? " on" : ""}" onclick="setCat(${i},'l','${attrJs(c)}')">${esc(c)}${hsc ? '<span class="sc-pill" style="font-size:9px">SC</span>' : ''}<button class="rm" onclick="event.stopPropagation();removeCat(${i},'lab','${attrJs(c)}')" title="Remove">&#10005;</button></div>`; }).join("")}
         <div class="add-cat-btn" onclick="openAddCat(${i},'lab')">+ Add</div>
       </div>
       <button class="btn btn-grey" style="font-size:11px;padding:5px 10px" onclick="printSec(${i},'lab')">&#128424; Print</button>
@@ -3495,7 +3858,7 @@
           <div class="fi"><label>Contract Amount</label><input type="number" id="sca-${i}" value="${lb.contract || ""}" placeholder="Total value" min="0"></div>
           <div class="fi"><label>Work Description</label><input type="text" id="scd-${i}" value="${esc(lb.scDesc || "")}" placeholder="Scope"></div>
         </div>
-        <button class="btn btn-purple" onclick="saveContract(${i},'${jsq(cat)}')">Save Contract</button>
+        <button class="btn btn-purple" onclick="saveContract(${i},'${attrJs(cat)}')">Save Contract</button>
         <div class="sc-note">Contract amount is taken as total labour cost.</div>
       </div>
       <div class="tbl-wrap"><table class="etbl">
@@ -3510,7 +3873,7 @@
         <div class="fi"><label>Total</label><input type="number" id="la-${i}" placeholder="0" min="0" oninput="updLabPending(${i})"></div>
         <div class="fi"><label>Paid</label><input type="number" id="lpaid-${i}" placeholder="0" min="0" oninput="updLabPending(${i})"></div>
         <div class="fi"><label>Pending</label><input type="number" id="lrem-${i}" placeholder="0" readonly></div>
-        <div class="fi" style="display:flex;align-items:flex-end"><button class="btn btn-blue" style="width:100%" onclick="addLab(${i},'${jsq(cat)}')">+ Add</button></div>
+        <div class="fi" style="display:flex;align-items:flex-end"><button class="btn btn-blue" style="width:100%" onclick="addLab(${i},'${attrJs(cat)}')">+ Add</button></div>
       </div>
       <div class="tbl-wrap"><table class="etbl">
         <thead><tr><th>#</th><th>Date</th><th>Worker</th><th>Voucher No</th><th>Bill No</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th><th></th></tr></thead>
@@ -3518,9 +3881,10 @@
           ${(lb.daily || []).length === 0 ? `<tr class="empty-row"><td colspan="9">No ${esc(cat)} entries yet</td></tr>` : ""}
           ${(lb.daily || []).map((r, j) => {
                     const pending = (r.amt || 0) - (r.paid || 0);
+                    const subInfo = [r.days ? `${r.days} day${r.days == 1 ? "" : "s"}` : "", r.desc || ""].filter(Boolean).join(" · ");
                     return `<tr>
-                <td class="muted">${j + 1}</td><td>${fmtDate(r.date)}</td><td>${esc(r.part) || "-"}</td><td class="muted">${esc(r.voucher) || "-"}</td><td class="muted">${esc(r.bill) || "-"}</td><td class="r">${fmt(r.amt)}</td><td class="r" style="color:#1D9E75">${fmt(r.paid || 0)}</td><td class="r" style="color:${pending > 0 ? '#BA7517' : '#1D9E75'}">${pending > 0 ? fmt(pending) : 'Paid'}</td>
-                <td style="white-space:nowrap"><button class="edit-btn" onclick="openEditEntry(${i},'lab-${jsq(cat)}',${j},'${jsq(cat)}')" title="Edit">&#9998;</button><button class="del-btn" onclick="delEntry(${i},'lab-${jsq(cat)}',${j})">&#10005;</button></td>
+                <td class="muted">${j + 1}</td><td>${fmtDate(r.date)}</td><td>${esc(r.part) || "-"}${subInfo ? `<div style="font-size:10px;color:#666">${esc(subInfo)}</div>` : ""}</td><td class="muted">${esc(r.voucher) || "-"}</td><td class="muted">${esc(r.bill) || "-"}</td><td class="r">${fmt(r.amt)}</td><td class="r" style="color:#1D9E75">${fmt(r.paid || 0)}</td><td class="r" style="color:${pending > 0 ? '#BA7517' : '#1D9E75'}">${pending > 0 ? fmt(pending) : 'Paid'}</td>
+                <td style="white-space:nowrap"><button class="edit-btn" onclick="openEditEntry(${i},'lab-${attrJs(cat)}',${j},'${attrJs(cat)}')" title="Edit">&#9998;</button><button class="del-btn" onclick="delEntry(${i},'lab-${attrJs(cat)}',${j})" title="Delete">&#10005;</button></td>
               </tr>`;
                 }).join("")}
           ${(lb.daily || []).length > 0 ? `<tr class="sub-row"><td colspan="5">Sub Total - ${esc(cat)}</td><td class="r">${fmt(sub)}</td><td class="r">${fmt(paidSub)}</td><td class="r">${fmt(sub - paidSub)}</td><td></td></tr>` : ""}
@@ -3602,49 +3966,18 @@
                 if (el) { el.value = vch; el.focus(); }
             }
 
-            function genVoucherEdit(siteIdx) {
-                const dateEl = document.getElementById("ee-date");
-                const raw = dateEl ? dateEl.value : "";
-                if (!raw) { notif("Enter the date first, then click Gen"); dateEl && dateEl.focus(); return; }
-                const parts = raw.split("-");
-                const dd = (parts[2] || "").padStart(2, "0");
-                const mm = (parts[1] || "").padStart(2, "0");
-                const yy = (parts[0] || "2000").slice(2);
-                const seq = nextVoucherSeq(siteIdx);
-                const el = document.getElementById("ee-voucher");
-                if (el) el.value = `VCH-${dd}${mm}${yy}-${seq}`;
-            }
-
-            function genMatVoucherEdit(siteIdx) {
-                const dateEl = document.getElementById("ee-date");
-                const raw = dateEl ? dateEl.value : "";
-                if (!raw) { notif("Enter the date first, then click Gen"); dateEl && dateEl.focus(); return; }
-                const parts = raw.split("-");
-                const dd = (parts[2] || "").padStart(2, "0");
-                const mm = (parts[1] || "").padStart(2, "0");
-                const yy = (parts[0] || "2000").slice(2);
-                const seq = nextMatVoucherSeq(siteIdx);
-                const el = document.getElementById("ee-mvoucher");
-                if (el) el.value = `VCH-${dd}${mm}${yy}-${seq}`;
-            }
-
-            function genLabBillEdit(siteIdx) {
-                const dateEl = document.getElementById("ee-date");
-                const raw = dateEl ? dateEl.value : "";
-                if (!raw) { notif("Enter the date first, then click Gen"); dateEl && dateEl.focus(); return; }
-                const parts = raw.split("-");
-                const dd = (parts[2] || "").padStart(2, "0");
-                const mm = (parts[1] || "").padStart(2, "0");
-                const yy = (parts[0] || "2000").slice(2);
-                const seq = nextLabBillSeq(siteIdx);
-                const el = document.getElementById("ee-labbill");
-                if (el) el.value = `BILL-${dd}${mm}${yy}-${seq}`;
-            }
-
             // -- EDIT ENTRY --
             let editCtx = null;
 
             function openEditEntry(siteIdx, type, entryIdx, catKey) {
+                if (type.startsWith("mat-")) {
+                    openBillModal({ edit: { siteIdx, cat: catKey, idx: entryIdx } });
+                    return;
+                }
+                if (type.startsWith("lab-")) {
+                    openPayWorker({ edit: { siteIdx, cat: catKey, idx: entryIdx } });
+                    return;
+                }
                 editCtx = { siteIdx, type, entryIdx, catKey };
                 const s = sites[siteIdx];
                 let entry, title, fields;
@@ -3657,26 +3990,6 @@
                         <div class="fi" style="margin-bottom:9px"><label>Particulars</label><input type="text" id="ee-part" value="${esc(entry.part || '')}"></div>
                         <div class="fi" style="margin-bottom:9px"><label>Received In</label><select id="ee-rcvdin">${rcvdInOpts(entry.receivedIn || 'Cash')}</select></div>
                         <div class="fi" style="margin-bottom:9px"><label>Amount (&#8377;)</label><input type="number" id="ee-amt" value="${entry.amt || 0}" min="0"></div>`;
-                } else if (type.startsWith("mat-")) {
-                    entry = s.mat[catKey][entryIdx];
-                    title = "Edit Material Entry";
-                    fields = `
-                        <div class="fi" style="margin-bottom:9px"><label>Date</label><input type="date" id="ee-date" value="${esc(entry.date || '')}"></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Vendor</label><input type="text" id="ee-det" value="${esc(entry.det || '')}"></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Material</label><input type="text" id="ee-item" value="${esc(entry.item || '')}"></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Qty</label><input type="text" id="ee-qty" value="${esc(entry.qty || '')}"></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Bill No</label><input type="text" id="ee-bill" value="${esc(entry.bill || '')}"></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Voucher No</label><div style="display:flex;gap:4px"><input type="text" id="ee-mvoucher" value="${esc(entry.voucher || '')}" style="flex:1"><button type="button" class="btn btn-grey" style="font-size:11px;padding:5px 8px;white-space:nowrap;flex-shrink:0" onclick="genMatVoucherEdit(${siteIdx})">&#9881; Gen</button></div></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Total Amount (&#8377;)</label><input type="number" id="ee-amt" value="${entry.amt || 0}" min="0"></div>`;
-                } else if (type.startsWith("lab-")) {
-                    entry = s.lab[catKey].daily[entryIdx];
-                    title = "Edit Labour Entry";
-                    fields = `
-                        <div class="fi" style="margin-bottom:9px"><label>Date</label><input type="date" id="ee-date" value="${esc(entry.date || '')}"></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Worker</label><input type="text" id="ee-part" value="${esc(entry.part || '')}"></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Voucher No</label><div style="display:flex;gap:4px"><input type="text" id="ee-voucher" value="${esc(entry.voucher || '')}" style="flex:1"><button type="button" class="btn btn-grey" style="font-size:11px;padding:5px 8px;white-space:nowrap;flex-shrink:0" onclick="genVoucherEdit(${siteIdx})">&#9881; Gen</button></div></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Bill No</label><div style="display:flex;gap:4px"><input type="text" id="ee-labbill" value="${esc(entry.bill || '')}" style="flex:1"><button type="button" class="btn btn-grey" style="font-size:11px;padding:5px 8px;white-space:nowrap;flex-shrink:0" onclick="genLabBillEdit(${siteIdx})">&#9881; Gen</button></div></div>
-                        <div class="fi" style="margin-bottom:9px"><label>Total Amount (&#8377;)</label><input type="number" id="ee-amt" value="${entry.amt || 0}" min="0"></div>`;
                 } else if (type === "other") {
                     entry = s.other[entryIdx];
                     title = "Edit Other Expense";
@@ -3715,28 +4028,6 @@
                     if (rcvdChanged || amtChanged || dateChanged) unlinkCashFromBank(e);
                     e.date = gv("ee-date"); e.rcpt = gv("ee-rcpt"); e.part = gv("ee-part"); e.receivedIn = newRcvd; e.amt = gn("ee-amt");
                     if (rcvdChanged || amtChanged || dateChanged) linkCashToBank(e);
-                } else if (type.startsWith("mat-")) {
-                    const e = s.mat[catKey][entryIdx];
-                    const oldAmt = e.amt, oldPaid = e.paid || 0;
-                    const newAmt = gn("ee-amt");
-                    e.date = gv("ee-date"); e.det = gv("ee-det"); e.item = gv("ee-item"); e.qty = gv("ee-qty"); e.bill = gv("ee-bill"); e.voucher = gv("ee-mvoucher"); e.amt = newAmt;
-                    if (oldPaid === oldAmt && newAmt !== oldAmt) {
-                        if (!e.payments) e.payments = [];
-                        const diff = newAmt - oldPaid;
-                        if (diff !== 0) e.payments.push({ date: new Date().toISOString().slice(0, 10), amount: diff, note: "Amount correction" });
-                        e.paid = e.payments.reduce((a, p) => a + (p.amount || 0), 0);
-                    }
-                } else if (type.startsWith("lab-")) {
-                    const e = s.lab[catKey].daily[entryIdx];
-                    const oldAmt = e.amt, oldPaid = e.paid || 0;
-                    const newAmt = gn("ee-amt");
-                    e.date = gv("ee-date"); e.part = gv("ee-part"); e.voucher = gv("ee-voucher"); e.bill = gv("ee-labbill"); e.amt = newAmt;
-                    if (oldPaid === oldAmt && newAmt !== oldAmt) {
-                        if (!e.payments) e.payments = [];
-                        const diff = newAmt - oldPaid;
-                        if (diff !== 0) e.payments.push({ date: new Date().toISOString().slice(0, 10), amount: diff, note: "Amount correction" });
-                        e.paid = e.payments.reduce((a, p) => a + (p.amount || 0), 0);
-                    }
                 } else if (type === "other") {
                     const e = s.other[entryIdx];
                     e.date = gv("ee-date"); e.purpose = gv("ee-purpose"); e.amt = gn("ee-amt");
@@ -4422,8 +4713,8 @@
                 const container = document.getElementById(type === "vendor" ? "view-vendors" : "view-labours");
                 const label = type === "vendor" ? "&#128722; Supplier Ledger &amp; Payables" : "&#128119; Worker Ledger &amp; Payables";
                 const detailCols = type === "vendor"
-                    ? `<th>Date</th><th>Site</th><th>Material</th><th>Bill No</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th><th>Method</th><th style="width:110px">Action</th>`
-                    : `<th>Date</th><th>Site</th><th>Category</th><th>Voucher</th><th>Details</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th>`;
+                    ? `<th>Date</th><th>Site</th><th>Material</th><th>Bill No</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th><th>Method</th><th style="width:130px">Action</th>`
+                    : `<th>Date</th><th>Site</th><th>Category</th><th>Voucher / Bill</th><th>Details</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th><th style="width:80px">Action</th>`;
                 const list = buildPartyMap(type);
                 const F = type === "vendor" ? vsFilters : wkFilters;
                 const siteIdx = (F.site !== "" && F.site != null) ? parseInt(F.site) : -1;
@@ -4437,7 +4728,7 @@
                     if (fq) {
                         const hit = p.name.toLowerCase().includes(fq) || (p.phone || "").toLowerCase().includes(fq) || (p.upi || "").toLowerCase().includes(fq) || (p.position || "").toLowerCase().includes(fq)
                             || [...p.sites].some(x => String(x).toLowerCase().includes(fq))
-                            || p.entries.some(e => String(e.bill || e.voucher || "").toLowerCase().includes(fq) || String(e.item || e.cat || "").toLowerCase().includes(fq));
+                            || p.entries.some(e => String(e.bill || e.voucher || "").toLowerCase().includes(fq) || String(e.item || e.cat || "").toLowerCase().includes(fq) || String(e.desc || "").toLowerCase().includes(fq));
                         if (!hit) return false;
                     }
                     const bl = balOf(p);
@@ -4479,7 +4770,7 @@
                     <span>Total: <strong style="color:#185FA5">${fmt(grandTotal)}</strong></span>
                     <span style="color:#1D9E75">Paid: <strong>${fmt(grandPaid)}</strong></span>
                     <span style="color:#BA7517">Pending: <strong>${fmt(grandPending)}</strong></span>
-                    <span style="color:#888">Showing <strong>${filtered.length}</strong> of ${list.length}</span>
+                    <span style="color:#888">Showing <strong>${filtered.length}</strong> of ${list.length} · <span style="color:#2E75B6">Click any row to view, edit, or delete saved entries</span></span>
                   </div>`;
                 if (isV) {
                     // Sundry creditors = suppliers we owe
@@ -4495,15 +4786,26 @@
                     html += `<div class="tbl-wrap"><table class="etbl"><thead><tr><th>${type === "vendor" ? "Supplier" : "Worker"}</th><th>Sites</th><th class="r">Entries</th>${isV ? '<th class="r">Opening</th>' : ''}<th class="r">Total</th><th class="r">Paid</th><th class="r">Pending</th><th style="width:160px">UPI / Phone</th><th class="r">Action</th></tr></thead><tbody>`;
                     filtered.forEach((p, idx) => {
                         const payAmt = p.pending + (isV ? p.openOut : 0); // full balance, regardless of the site filter
-                        const payAction = isV ? `openPaySupplier('${jsq(p.name)}')` : `payParty('worker','${jsq(p.name)}',${payAmt})`;
+                        const payAction = isV ? `openPaySupplier('${attrJs(p.name)}')` : `payParty('worker','${attrJs(p.name)}',${payAmt})`;
                         const dtRows = p.entries.length
-                            ? p.entries.map(e => type === "vendor"
-                                ? `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.siteName)}</td><td>${esc(e.item || e.cat)}</td><td>${esc(e.bill) || '-'}</td><td class="r">${fmt(e.amt)}</td><td class="r">${fmt(e.paid || 0)}</td><td class="r">${fmt(e.pending)}</td><td>${methodPill(e)}</td><td style="white-space:nowrap">${attBtn(e)}<button class="edit-btn" onclick="openBillModal({edit:{siteIdx:${e.siteIdx},cat:'${jsq(e.cat)}',idx:${e.entIdx}}})" title="Edit bill">&#9998;</button>${(e.pending || 0) > 0.005 ? ` <button class="btn btn-blue" style="padding:2px 8px;font-size:10px" onclick="openPayBill(${e.siteIdx},'${jsq(e.cat)}',${e.entIdx})" title="Record part payment">+ Pay</button>` : `<span style="color:#1D9E75;font-size:11px" title="Fully paid">&#10003;</span>`}</td></tr>`
-                                : `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.siteName)}</td><td>${esc(e.cat)}</td><td>${esc(e.voucher) || '-'}</td><td style="font-size:11px">${e.days ? esc(e.days) + " day" + (e.days == 1 ? "" : "s") + (e.desc ? " · " : "") : ""}${esc(e.desc || "")}${e.method ? `<div style="font-size:10px;color:#888">${esc(e.method)}</div>` : ""}</td><td class="r">${fmt(e.amt)}</td><td class="r">${fmt(e.paid || 0)}</td><td class="r">${fmt(e.pending)}</td></tr>`
-                            ).join("")
-                            : `<tr class="empty-row"><td colspan="${type === "vendor" ? 9 : 8}">No entries</td></tr>`;
-                        html += `<tr style="cursor:pointer" onclick="togglePartyDetails('${type}',${idx},'${jsq(p.name)}')">
-                          <td><strong>${esc(p.name)}</strong>${p.position ? `<div style="font-size:10px;color:#888">${esc(p.position)}</div>` : ""}</td>
+                            ? p.entries.map((e, eRowIdx) => {
+                                if (type === "vendor") {
+                                    const hasItems = Array.isArray(e.items) && e.items.length > 0;
+                                    const subId = `vbi-${idx}-${eRowIdx}`;
+                                    const matCol = hasItems
+                                        ? `<strong>${esc(e.item || e.cat)}</strong><button type="button" class="items-toggle-btn" onclick="toggleBillItemsRow('${subId}',this)">&#9656; ${e.items.length} item${e.items.length === 1 ? "" : "s"}</button>${e.taxEnabled ? `<div style="font-size:10px;color:#556">Sub ${fmt(e.subTotal || 0)} + GST ${fmt(e.taxTotal || 0)}</div>` : ""}`
+                                        : `${esc(e.item || e.cat)}${e.desc ? `<div style="font-size:10px;color:#666">${esc(e.desc)}</div>` : ""}`;
+                                    const mainR = `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.siteName)}</td><td>${matCol}</td><td>${esc(e.bill) || '-'}</td><td class="r">${fmt(e.amt)}</td><td class="r">${fmt(e.paid || 0)}</td><td class="r">${fmt(e.pending)}</td><td>${methodPill(e)}</td><td style="white-space:nowrap">${attBtn(e)}<button class="edit-btn" onclick="openBillModal({edit:{siteIdx:${e.siteIdx},cat:'${attrJs(e.cat)}',idx:${e.entIdx}}})" title="Edit bill">&#9998;</button><button class="del-btn" onclick="delSupEntry(${e.siteIdx},'${attrJs(e.cat)}',${e.entIdx})" title="Delete bill">&#10005;</button>${(e.pending || 0) > 0.005 ? ` <button class="btn btn-blue" style="padding:2px 8px;font-size:10px" onclick="openPayBill(${e.siteIdx},'${attrJs(e.cat)}',${e.entIdx})" title="Record part payment">+ Pay</button>` : `<span style="color:#1D9E75;font-size:11px" title="Fully paid">&#10003;</span>`}</td></tr>`;
+                                    const subR = hasItems ? `<tr id="${subId}" class="bill-items-row" style="display:none"><td colspan="9">${billItemsTableHtml(e)}</td></tr>` : "";
+                                    return mainR + subR;
+                                }
+                                const refStr = [e.voucher, e.bill].filter(Boolean).join(" / ") || "-";
+                                return `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.siteName)}</td><td>${esc(e.cat)}</td><td>${esc(refStr)}</td><td style="font-size:11px">${e.days ? esc(e.days) + " day" + (e.days == 1 ? "" : "s") + (e.desc ? " · " : "") : ""}${esc(e.desc || "")}${e.method ? `<div style="font-size:10px;color:#888">${esc(e.method)}</div>` : ""}</td><td class="r">${fmt(e.amt)}</td><td class="r">${fmt(e.paid || 0)}</td><td class="r">${fmt(e.pending)}</td><td style="white-space:nowrap"><button class="edit-btn" onclick="openPayWorker({edit:{siteIdx:${e.siteIdx},cat:'${attrJs(e.cat)}',idx:${e.entIdx}}})" title="Edit entry">&#9998;</button><button class="del-btn" onclick="delWorkerEntry(${e.siteIdx},'${attrJs(e.cat)}',${e.entIdx})" title="Delete entry">&#10005;</button></td></tr>`;
+                            }).join("")
+                            : `<tr class="empty-row"><td colspan="9">No entries</td></tr>`;
+                        const isRowOpen = openPartyRow[type] === p.name;
+                        html += `<tr style="cursor:pointer" onclick="togglePartyDetails('${type}',${idx},'${attrJs(p.name)}')">
+                          <td><span class="party-exp-hint" id="ph-${type}-${idx}">${isRowOpen ? "&#9662;" : "&#9656;"}</span><strong>${esc(p.name)}</strong>${p.position ? `<div style="font-size:10px;color:#888;padding-left:18px">${esc(p.position)}</div>` : ""}</td>
                           <td style="font-size:11px;color:#888">${esc([...p.sites].join(", ")) || '-'}</td>
                           <td class="r">${p.entries.length}</td>
                           ${isV ? `<td class="r">${fmt(opnOf(p))}</td>` : ""}
@@ -4513,12 +4815,12 @@
                           <td style="font-size:11px">${esc(p.upi) || '<span style="color:#ccc;font-size:10px">UPI not set</span>'}<br><span style="color:#888">${esc(p.phone) || ''}</span></td>
                           <td class="r" style="white-space:nowrap;display:flex;gap:5px;justify-content:flex-end;align-items:center">
                             ${p.name === "(Unknown)" ? `<button class="btn btn-grey" style="padding:3px 8px;font-size:10px;opacity:.6;cursor:not-allowed" disabled title="Add a vendor/worker name to this entry before paying.">&#128242; Pay</button>` : payAmt > 0.005 ? `<button class="btn btn-blue" style="padding:3px 8px;font-size:10px" onclick="event.stopPropagation();${payAction}">&#128242; Pay</button>` : '<span style="color:#1D9E75;font-size:11px">&#10003; Paid</span>'}
-                            ${p.name === "(Unknown)" ? "" : `<button class="btn btn-outline" style="padding:3px 8px;font-size:10px" onclick="event.stopPropagation();openEditGeneric('party','${type}','${jsq(p.name)}')" title="Edit">&#9998;</button>`}
-                            <button class="btn btn-red" style="padding:3px 8px;font-size:10px" onclick="event.stopPropagation();deleteParty('${type}','${jsq(p.name)}',${p.entries.length})">&#10005;</button>
+                            ${p.name === "(Unknown)" ? "" : `<button class="btn btn-outline" style="padding:3px 8px;font-size:10px" onclick="event.stopPropagation();openEditGeneric('party','${type}','${attrJs(p.name)}')" title="Edit ${isV ? "supplier" : "worker"} profile (name, phone, UPI)">&#9998;</button>`}
+                            <button class="btn btn-red" style="padding:3px 8px;font-size:10px" onclick="event.stopPropagation();deleteParty('${type}','${attrJs(p.name)}',${p.entries.length})" title="${p.entries.length ? "Remove contact / delete entries" : "Delete contact"}">&#10005;</button>
                           </td>
                         </tr>
-                        <tr id="pd-${type}-${idx}" style="display:none"><td colspan="9" style="padding:10px;background:#f5f5f5">
-                          ${isV && p.name !== "(Unknown)" ? `<div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px"><button class="btn btn-outline" style="font-size:11px;padding:4px 10px" onclick="openSupPayments('${jsq(p.name)}')">&#128179; Payments / delete</button><button class="btn btn-blue" style="font-size:11px;padding:4px 10px" onclick="openBillModal({supplier:'${jsq(p.name)}'})">&#128196; Add bill for ${esc(p.name)}</button></div>` : ""}
+                        <tr id="pd-${type}-${idx}" style="display:none"><td colspan="${isV ? 9 : 8}" style="padding:10px;background:#f5f5f5">
+                          ${isV && p.name !== "(Unknown)" ? `<div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px"><button class="btn btn-outline" style="font-size:11px;padding:4px 10px" onclick="openSupPayments('${attrJs(p.name)}')">&#128179; Payments / delete</button><button class="btn btn-blue" style="font-size:11px;padding:4px 10px" onclick="openBillModal({supplier:'${attrJs(p.name)}'})">&#128196; Add bill for ${esc(p.name)}</button></div>` : ""}
                           <table class="etbl" style="margin:0"><thead><tr>${detailCols}</tr></thead><tbody>${dtRows}</tbody></table>
                         </td></tr>`;
                     });
@@ -4528,8 +4830,12 @@
                 container.innerHTML = html;
                 if (openPartyRow[type]) {
                     const oi = filtered.findIndex(p => p.name === openPartyRow[type]);
-                    if (oi >= 0) { const el = document.getElementById("pd-" + type + "-" + oi); if (el) el.style.display = "table-row"; }
-                    else openPartyRow[type] = null;
+                    if (oi >= 0) {
+                        const el = document.getElementById("pd-" + type + "-" + oi);
+                        if (el) el.style.display = "table-row";
+                        const ph = document.getElementById("ph-" + type + "-" + oi);
+                        if (ph) ph.innerHTML = "&#9662;";
+                    } else openPartyRow[type] = null;
                 }
             }
 
@@ -4664,15 +4970,66 @@
             function deleteParty(type, name, entryCount) {
                 const arr = type === "vendor" ? vendors : labourers;
                 const label = type === "vendor" ? "supplier" : "worker";
-                const msg = entryCount > 0
-                    ? `"${name}" has ${entryCount} entries across sites. This only removes the contact record — site entries are kept. Delete?`
-                    : `Remove ${label} "${name}" from contacts?`;
-                if (!confirm(msg)) return;
                 const idx = arr.findIndex(p => p.name === name);
-                if (idx >= 0) arr.splice(idx, 1);
+                if (entryCount === 0) {
+                    if (!confirm(`Remove ${label} "${name}" from contacts?`)) return;
+                    if (idx >= 0) arr.splice(idx, 1);
+                    saveData();
+                    if (type === "vendor") renderVendors(); else renderLabours();
+                    notif(name + " removed");
+                    return;
+                }
+                if (idx >= 0) {
+                    const msg = `"${name}" has ${entryCount} saved entr${entryCount === 1 ? "y" : "ies"}.\n\n• Click Cancel, then click the row to expand and edit or delete individual entries.\n• Click OK to remove "${name}" from contacts only (saved entries remain visible).`;
+                    if (!confirm(msg)) return;
+                    arr.splice(idx, 1);
+                    saveData();
+                    if (type === "vendor") renderVendors(); else renderLabours();
+                    notif(name + " removed from contacts (entries kept)");
+                    return;
+                }
+                const delAllMsg = `"${name}" is not in saved contacts and only appears because of ${entryCount} saved entr${entryCount === 1 ? "y" : "ies"}.\n\nDelete ALL ${entryCount} saved entr${entryCount === 1 ? "y" : "ies"} for "${name}" across all sites?`;
+                if (!confirm(delAllMsg)) return;
+                const matchName = val => (val || "") === name || (name === "(Unknown)" && !val);
+                sites.forEach(s => {
+                    if (type === "vendor") {
+                        (s.matCats || []).forEach(cat => { s.mat[cat] = (s.mat[cat] || []).filter(e => !matchName(e.det)); });
+                    } else {
+                        (s.labCats || []).forEach(cat => { if (s.lab[cat] && s.lab[cat].daily) s.lab[cat].daily = s.lab[cat].daily.filter(e => !matchName(e.part)); });
+                    }
+                });
                 saveData();
                 if (type === "vendor") renderVendors(); else renderLabours();
-                notif(name + " removed");
+                renderDash(); refreshDaybookPage();
+                if (openSite !== null) { refreshBody(openSite, openSec[openSite] || (type === "vendor" ? "mat" : "lab")); refreshHdr(openSite); }
+                notif(`Deleted ${entryCount} entr${entryCount === 1 ? "y" : "ies"} for ${name}`);
+            }
+
+            function delSupEntry(siteIdx, cat, idx) {
+                const s = sites[siteIdx];
+                const arr = s && s.mat ? s.mat[cat] : null;
+                const e = arr ? arr[idx] : null;
+                if (!e) { notif("Bill not found"); return; }
+                const what = e.bill ? `Bill ${e.bill}` : (e.item || cat);
+                if (!confirm(`Delete ${what} (${fmt(e.amt)}${e.date ? " on " + fmtDate(e.date) : ""})?`)) return;
+                arr.splice(idx, 1);
+                saveData();
+                renderVendors(); renderDash(); refreshDaybookPage();
+                if (openSite !== null) { refreshBody(openSite, openSec[openSite] || "mat"); refreshHdr(openSite); }
+                notif("Bill deleted");
+            }
+
+            function delWorkerEntry(siteIdx, cat, idx) {
+                const s = sites[siteIdx];
+                const arr = s && s.lab && s.lab[cat] ? s.lab[cat].daily : null;
+                const e = arr ? arr[idx] : null;
+                if (!e) { notif("Worker entry not found"); return; }
+                if (!confirm(`Delete entry for "${e.part || "Worker"}" (${fmt(e.amt)}${e.date ? " on " + fmtDate(e.date) : ""})?`)) return;
+                arr.splice(idx, 1);
+                saveData();
+                renderLabours(); renderDash(); refreshDaybookPage();
+                if (openSite !== null) { refreshBody(openSite, openSec[openSite] || "lab"); refreshHdr(openSite); }
+                notif("Worker entry deleted");
             }
 
             function togglePartyDetails(type, idx, name) {
@@ -4680,6 +5037,8 @@
                 if (!el) return;
                 const show = el.style.display === "none";
                 el.style.display = show ? "table-row" : "none";
+                const ph = document.getElementById("ph-" + type + "-" + idx);
+                if (ph) ph.innerHTML = show ? "&#9662;" : "&#9656;";
                 openPartyRow[type] = show ? (name || null) : null;
             }
             function toggleVendorDetails(idx) { togglePartyDetails("vendor", idx); }
@@ -4907,8 +5266,191 @@
             function attView(box, i) { const a = ATT_ST[box] && ATT_ST[box].atts[i]; if (!a) return; if (a.drive) window.open(attHref(a), "_blank"); else attOpen(a.id); }
             function attApply(e, A) { if (A.atts && A.atts.length) e.atts = A.atts; else delete e.atts; delete e.att; if (A.link) e.attLink = A.link; else delete e.attLink; }
 
+            let billMode = "multi"; // "multi" | "simple"
+            let billItems = [];
+
+            function emptyBillItem(gstPct) {
+                return { name: "", desc: "", qty: "", rate: "", gstPct: gstPct !== undefined ? gstPct : "" };
+            }
+
+            function billItemCalcLine(it, taxOn) {
+                const q = parseFloat(it.qty) || 0;
+                const r = parseFloat(it.rate) || 0;
+                const base = round2(q * r);
+                const gstPct = taxOn ? Math.max(0, parseFloat(it.gstPct) || 0) : 0;
+                const taxAmt = taxOn ? round2(base * (gstPct / 100)) : 0;
+                const total = round2(base + taxAmt);
+                return { q, r, base, gstPct, taxAmt, total };
+            }
+
+            function openSiteBillModal(siteIdx, cat) {
+                openBillModal({ siteIdx, cat, mode: "multi" });
+            }
+
+            function setBillMode(mode) {
+                const prevMode = billMode;
+                billMode = mode === "simple" ? "simple" : "multi";
+                const box = document.getElementById("billModalBox");
+                if (box) box.classList.toggle("bill-modal-wide", billMode === "multi");
+                const bm = document.getElementById("bl-mode-multi"), bs = document.getElementById("bl-mode-simple");
+                if (bm) bm.classList.toggle("on", billMode === "multi");
+                if (bs) bs.classList.toggle("on", billMode === "simple");
+                document.getElementById("bl-multi-box").style.display = billMode === "multi" ? "" : "none";
+                document.getElementById("bl-simple-box").style.display = billMode === "simple" ? "" : "none";
+                if (billMode === "multi") {
+                    if (prevMode === "simple" && billItems.length === 0) {
+                        const nm = val("bl-item"), dsc = val("bl-desc"), a = num("bl-amt"), q = parseFloat(val("bl-qty")) || (a ? 1 : "");
+                        const taxOn = !!document.getElementById("bl-tax-on").checked;
+                        const defG = taxOn ? (parseFloat(val("bl-gst-def")) || 18) : "";
+                        if (nm || dsc || a) billItems.push({ name: nm, desc: dsc, qty: q || 1, rate: q ? round2(a / (q || 1)) : a, gstPct: defG });
+                        while (billItems.length < 3) billItems.push(emptyBillItem(defG));
+                    } else if (billItems.length === 0) {
+                        const taxOn = !!document.getElementById("bl-tax-on").checked;
+                        const defG = taxOn ? (parseFloat(val("bl-gst-def")) || 18) : "";
+                        billItems = [emptyBillItem(defG), emptyBillItem(defG), emptyBillItem(defG)];
+                    }
+                    renderBillItems();
+                    billCalcTotals();
+                } else {
+                    if (prevMode === "multi") {
+                        const t = billCalcTotals();
+                        if (t.grandTotal > 0 && !num("bl-amt")) document.getElementById("bl-amt").value = t.grandTotal;
+                        const firstFilled = billItems.find(x => (x.name || "").trim());
+                        if (firstFilled && !val("bl-item")) document.getElementById("bl-item").value = firstFilled.name.trim();
+                    }
+                    billCalcRem();
+                }
+            }
+
+            function billToggleTax() {
+                const taxOn = !!document.getElementById("bl-tax-on").checked;
+                const opts = document.getElementById("bl-tax-opts");
+                if (opts) opts.style.display = taxOn ? "flex" : "none";
+                if (taxOn) {
+                    const defG = parseFloat(val("bl-gst-def"));
+                    const useG = isNaN(defG) ? 18 : defG;
+                    billItems.forEach(it => { if (it.gstPct === "" || it.gstPct === null || it.gstPct === undefined) it.gstPct = useG; });
+                }
+                renderBillItems();
+                billCalcTotals();
+            }
+
+            function billSetDefaultGst(pct) {
+                const el = document.getElementById("bl-gst-def");
+                if (el) el.value = pct;
+                billApplyGstAll();
+            }
+
+            function billApplyGstAll() {
+                const pct = Math.max(0, parseFloat(val("bl-gst-def")) || 0);
+                billItems.forEach(it => { it.gstPct = pct; });
+                renderBillItems();
+                billCalcTotals();
+            }
+
+            function billAddItemRow(count = 1, focusNew = false) {
+                const taxOn = !!document.getElementById("bl-tax-on").checked;
+                const defG = taxOn ? (parseFloat(val("bl-gst-def")) || 0) : "";
+                const firstIdx = billItems.length;
+                for (let k = 0; k < count; k++) billItems.push(emptyBillItem(defG));
+                renderBillItems();
+                billCalcTotals();
+                if (focusNew) {
+                    setTimeout(() => { const inp = document.getElementById("bi-name-" + firstIdx); if (inp) inp.focus(); }, 20);
+                }
+            }
+
+            function billDelItemRow(idx) {
+                if (billItems.length <= 1) {
+                    const taxOn = !!document.getElementById("bl-tax-on").checked;
+                    billItems[0] = emptyBillItem(taxOn ? (parseFloat(val("bl-gst-def")) || 0) : "");
+                } else {
+                    billItems.splice(idx, 1);
+                }
+                renderBillItems();
+                billCalcTotals();
+            }
+
+            function billItemInput(idx, field, value) {
+                if (!billItems[idx]) return;
+                billItems[idx][field] = value;
+                const taxOn = !!document.getElementById("bl-tax-on").checked;
+                const line = billItemCalcLine(billItems[idx], taxOn);
+                const totEl = document.getElementById("bi-tot-" + idx);
+                if (totEl) totEl.textContent = line.total > 0 ? fmt(line.total) : "-";
+                billCalcTotals();
+            }
+
+            function billItemKey(e, idx, isLastCol) {
+                if (e.key !== "Enter") return;
+                e.preventDefault();
+                if (isLastCol) {
+                    if (idx === billItems.length - 1) billAddItemRow(1, true);
+                    else { const nx = document.getElementById("bi-name-" + (idx + 1)); if (nx) nx.focus(); }
+                }
+            }
+
+            function renderBillItems() {
+                const body = document.getElementById("bl-items-body");
+                if (!body) return;
+                const taxOn = !!document.getElementById("bl-tax-on").checked;
+                document.querySelectorAll("#billModal th.bl-gst-col").forEach(th => { th.style.display = taxOn ? "" : "none"; });
+                body.innerHTML = billItems.map((it, idx) => {
+                    const line = billItemCalcLine(it, taxOn);
+                    return `<tr>
+                        <td class="muted" style="text-align:center">${idx + 1}</td>
+                        <td><input type="text" id="bi-name-${idx}" value="${esc(it.name || "")}" placeholder="e.g. PVC Pipe" oninput="billItemInput(${idx},'name',this.value)"></td>
+                        <td><input type="text" id="bi-desc-${idx}" value="${esc(it.desc || "")}" placeholder="e.g. Finolex 4 inch 6kg" oninput="billItemInput(${idx},'desc',this.value)"></td>
+                        <td><input type="number" class="r" id="bi-qty-${idx}" value="${esc(it.qty === "" || it.qty == null ? "" : String(it.qty))}" min="0" step="any" placeholder="0" onfocus="this.select()" oninput="billItemInput(${idx},'qty',this.value)"></td>
+                        <td><input type="number" class="r" id="bi-rate-${idx}" value="${esc(it.rate === "" || it.rate == null ? "" : String(it.rate))}" min="0" step="0.01" placeholder="0" onfocus="this.select()" oninput="billItemInput(${idx},'rate',this.value)" onkeydown="billItemKey(event,${idx},${!taxOn})"></td>
+                        ${taxOn ? `<td><input type="number" class="r" id="bi-gst-${idx}" value="${esc(it.gstPct === "" || it.gstPct == null ? "" : String(it.gstPct))}" min="0" max="100" step="0.1" placeholder="0" onfocus="this.select()" oninput="billItemInput(${idx},'gstPct',this.value)" onkeydown="billItemKey(event,${idx},true)"></td>` : ""}
+                        <td class="r" id="bi-tot-${idx}" style="font-weight:700;color:#1A3C5E;padding-right:8px">${line.total > 0 ? fmt(line.total) : "-"}</td>
+                        <td style="text-align:center"><button type="button" class="del-btn" style="color:#B0B8C2;border:none;background:none;cursor:pointer;font-size:13px" onclick="billDelItemRow(${idx})" title="Remove row">&#10005;</button></td>
+                    </tr>`;
+                }).join("");
+            }
+
+            function billCalcTotals() {
+                const taxOn = !!document.getElementById("bl-tax-on").checked;
+                let subTotal = 0, taxTotal = 0, grandTotal = 0, filledCount = 0;
+                billItems.forEach(it => {
+                    const hasAny = (it.name || "").trim() || (it.desc || "").trim() || parseFloat(it.qty) > 0 || parseFloat(it.rate) > 0;
+                    if (!hasAny) return;
+                    const line = billItemCalcLine(it, taxOn);
+                    if (line.total > 0 || ((it.name || "").trim() && (line.q > 0 || line.r > 0))) filledCount++;
+                    subTotal = round2(subTotal + line.base);
+                    taxTotal = round2(taxTotal + line.taxAmt);
+                    grandTotal = round2(grandTotal + line.total);
+                });
+                const box = document.getElementById("bl-totals-box");
+                if (box) {
+                    box.innerHTML = `<span>Items: <strong>${filledCount}</strong></span>`
+                        + (taxOn ? `<span>Subtotal: <strong>${fmt(subTotal)}</strong></span><span>GST: <strong>${fmt(taxTotal)}</strong></span>` : "")
+                        + `<span class="bill-grand-pill">Total: ${fmt(grandTotal)}</span>`;
+                }
+                if (billMode === "multi") {
+                    const amtEl = document.getElementById("bl-amt");
+                    if (amtEl) amtEl.value = grandTotal;
+                    billCalcRem();
+                }
+                return { subTotal, taxTotal, grandTotal, filledCount };
+            }
+
+            function genBillVoucher() {
+                const date = val("bl-date") || todayStr();
+                const sv = val("bl-site");
+                const siteIdx = sv === "__gen" ? genSiteIdx(false) : parseInt(sv, 10);
+                const parts = date.split("-");
+                const dd = (parts[2] || "01").padStart(2, "0");
+                const mm = (parts[1] || "01").padStart(2, "0");
+                const yy = (parts[0] || "2000").slice(2);
+                const seq = (siteIdx >= 0 && sites[siteIdx]) ? nextMatVoucherSeq(siteIdx) : "001";
+                const el = document.getElementById("bl-voucher");
+                if (el) { el.value = `VCH-${dd}${mm}${yy}-${seq}`; el.focus(); }
+            }
+
             function openBillModal(opts = {}) {
-                                const edit = opts.edit || null;
+                const edit = opts.edit || null;
                 billCtx = edit ? { mode: "edit", siteIdx: edit.siteIdx, cat: edit.cat, idx: edit.idx } : { mode: "add" };
                 const sel = document.getElementById("bl-sup");
                 const names = vendors.map(v => v.name);
@@ -4920,19 +5462,23 @@
                 } else if (opts.supplier && !names.includes(opts.supplier)) extraName = opts.supplier;
                 const list = names.slice();
                 if (extraName && !list.includes(extraName)) list.push(extraName);
-                sel.innerHTML = list.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("") + `<option value="__new">+ New supplier…</option>`;
+                sel.innerHTML = `<option value="">— No supplier (Cash / Walk-in) —</option>` + list.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("") + `<option value="__new">+ New supplier…</option>`;
                 const ssel = document.getElementById("bl-site");
                 ssel.innerHTML = `<option value="__gen">General — no site (supplier bill)</option>` + sites.map((s, i) => s.general ? "" : `<option value="${i}">${esc(s.name)}</option>`).join("");
                 const nsWrap = document.getElementById("bl-new-sup");
+                document.getElementById("bl-gst-def").value = "18";
                 if (edit) {
                     const e = sites[edit.siteIdx].mat[edit.cat][edit.idx];
-                    document.getElementById("billTitle").textContent = "Edit Bill";
-                    if (e.det) sel.value = e.det;
+                    const hasItems = Array.isArray(e.items) && e.items.length > 0;
+                    document.getElementById("billTitle").textContent = hasItems ? "Edit Multi-Item Bill" : "Edit Bill";
+                    sel.value = e.det || "";
                     ssel.value = sites[edit.siteIdx] && sites[edit.siteIdx].general ? "__gen" : String(edit.siteIdx);
                     billFillCats(edit.cat);
                     document.getElementById("bl-date").value = e.date || todayStr();
                     document.getElementById("bl-bill").value = e.bill || "";
+                    document.getElementById("bl-voucher").value = e.voucher || "";
                     document.getElementById("bl-item").value = e.item || "";
+                    document.getElementById("bl-desc").value = e.desc || "";
                     document.getElementById("bl-qty").value = e.qty || "";
                     document.getElementById("bl-amt").value = e.amt || 0;
                     document.getElementById("bl-paid").value = e.paid || 0;
@@ -4941,28 +5487,48 @@
                     nsWrap.style.display = "none";
                     document.getElementById("bl-ns-name").value = "";
                     document.getElementById("bl-ns-phone").value = "";
+                    if (hasItems) {
+                        billItems = e.items.map(it => ({ name: it.name || "", desc: it.desc || "", qty: it.qty != null ? it.qty : "", rate: it.rate != null ? it.rate : "", gstPct: it.gstPct != null ? it.gstPct : 0 }));
+                        document.getElementById("bl-tax-on").checked = !!e.taxEnabled;
+                        document.getElementById("bl-tax-opts").style.display = e.taxEnabled ? "flex" : "none";
+                        setBillMode("multi");
+                    } else {
+                        billItems = [];
+                        document.getElementById("bl-tax-on").checked = false;
+                        document.getElementById("bl-tax-opts").style.display = "none";
+                        setBillMode("simple");
+                    }
                 } else {
-                    document.getElementById("billTitle").textContent = "Add Bill";
+                    const startMulti = opts.mode === "multi" || (opts.siteIdx != null && opts.mode !== "simple");
+                    document.getElementById("billTitle").textContent = startMulti ? "Add Purchase Bill (Multi-Item)" : "Add Bill";
                     if (opts.supplier && names.includes(opts.supplier)) { sel.value = opts.supplier; nsWrap.style.display = "none"; }
                     else if (opts.supplier) { sel.value = "__new"; nsWrap.style.display = ""; document.getElementById("bl-ns-name").value = opts.supplier; document.getElementById("bl-ns-phone").value = ""; }
-                    else if (names.length) { sel.value = names[0]; nsWrap.style.display = "none"; }
-                    else { sel.value = "__new"; nsWrap.style.display = ""; }
+                    else { sel.value = ""; nsWrap.style.display = "none"; }
                     ssel.value = opts.siteIdx != null && sites[opts.siteIdx] && !sites[opts.siteIdx].general ? String(opts.siteIdx) : "__gen";
-                    billFillCats("");
+                    billFillCats(opts.cat || "");
                     document.getElementById("bl-date").value = todayStr();
                     document.getElementById("bl-bill").value = "";
+                    document.getElementById("bl-voucher").value = "";
                     document.getElementById("bl-item").value = "";
+                    document.getElementById("bl-desc").value = "";
                     document.getElementById("bl-qty").value = "";
                     document.getElementById("bl-amt").value = "";
                     document.getElementById("bl-paid").value = "";
                     document.getElementById("bl-method").innerHTML = payMethodOpts("Cash", true);
                     attReset("bl-att");
                     if (!opts.supplier) { document.getElementById("bl-ns-name").value = ""; document.getElementById("bl-ns-phone").value = ""; }
+                    document.getElementById("bl-tax-on").checked = false;
+                    document.getElementById("bl-tax-opts").style.display = "none";
+                    billItems = startMulti ? [emptyBillItem(""), emptyBillItem(""), emptyBillItem("")] : [];
+                    setBillMode(startMulti ? "multi" : "simple");
                 }
                 billCalcRem();
                 attRender("bl-att");
                 document.getElementById("billModal").classList.add("open");
-                setTimeout(() => { const f = document.querySelector("#bl-amt"); if (f) f.focus(); }, 50);
+                setTimeout(() => {
+                    const f = billMode === "multi" ? document.getElementById("bl-bill") : document.getElementById("bl-amt");
+                    if (f) f.focus();
+                }, 50);
             }
 
             function billSupChanged() {
@@ -4995,12 +5561,23 @@
             }
 
             function billPayFull() {
-                document.getElementById("bl-paid").value = document.getElementById("bl-amt").value;
+                const tot = billMode === "multi" ? billCalcTotals().grandTotal : round2(num("bl-amt"));
+                document.getElementById("bl-paid").value = tot;
+                const mEl = document.getElementById("bl-method");
+                if (mEl && mEl.value === "Credit") mEl.value = "Cash";
+                billCalcRem();
+            }
+
+            function billPaidInput() {
+                const p = num("bl-paid");
+                const mEl = document.getElementById("bl-method");
+                if (p > 0 && mEl && mEl.value === "Credit") mEl.value = "Cash";
                 billCalcRem();
             }
 
             function billCalcRem() {
-                const rem = round2(num("bl-amt") - num("bl-paid"));
+                const tot = billMode === "multi" ? (parseFloat(document.getElementById("bl-amt").value) || 0) : num("bl-amt");
+                const rem = round2(tot - num("bl-paid"));
                 const el = document.getElementById("bl-rem");
                 el.value = rem;
                 el.style.color = rem > 0 ? "#BA7517" : "#1D9E75";
@@ -5041,7 +5618,6 @@
                 } else if (det && !vendors.some(v => v.name === det)) {
                     vendors.push({ name: det, phone: "", upi: "" });
                 }
-                if (!det) { notif("Select a supplier"); return; }
                 const siteIdx = val("bl-site") === "__gen" ? genSiteIdx(true) : parseInt(val("bl-site"), 10);
                 if (isNaN(siteIdx) || !sites[siteIdx]) { notif("Select a site"); return; }
                 const s = sites[siteIdx];
@@ -5054,9 +5630,39 @@
                 if (!s.mat[cat]) s.mat[cat] = [];
                 const date = val("bl-date") || todayStr();
                 const bill = val("bl-bill").trim();
-                const item = val("bl-item").trim() || cat;
-                const qty = val("bl-qty").trim();
-                const amt = round2(num("bl-amt"));
+                const customVch = val("bl-voucher").trim();
+
+                let item = "", desc = "", qty = "", amt = 0, extraBill = null;
+                if (billMode === "multi") {
+                    const taxOn = !!document.getElementById("bl-tax-on").checked;
+                    const normalized = [];
+                    for (let idx = 0; idx < billItems.length; idx++) {
+                        const raw = billItems[idx];
+                        const nm = (raw.name || "").trim();
+                        const dsc = (raw.desc || "").trim();
+                        const hasNums = (raw.qty !== "" && raw.qty != null) || (raw.rate !== "" && raw.rate != null);
+                        if (!nm && !dsc && !hasNums) continue;
+                        if (!nm && !dsc) { notif(`Enter item name on row ${idx + 1}`); return; }
+                        const line = billItemCalcLine(raw, taxOn);
+                        if (line.q <= 0) { notif(`Enter quantity for "${nm || dsc}" (row ${idx + 1})`); return; }
+                        if (line.r <= 0) { notif(`Enter rate for "${nm || dsc}" (row ${idx + 1})`); return; }
+                        normalized.push({ name: nm || dsc, desc: nm ? dsc : "", qty: line.q, rate: line.r, gstPct: line.gstPct, base: line.base, taxAmt: line.taxAmt, total: line.total });
+                    }
+                    if (!normalized.length) { notif("Add at least one item"); return; }
+                    const subTotal = round2(normalized.reduce((a, x) => a + x.base, 0));
+                    const taxTotal = round2(normalized.reduce((a, x) => a + x.taxAmt, 0));
+                    amt = round2(subTotal + taxTotal);
+                    item = normalized.length === 1 ? normalized[0].name : `${normalized[0].name} (+${normalized.length - 1} more)`;
+                    desc = normalized.length === 1 ? normalized[0].desc : "";
+                    qty = normalized.length === 1 ? String(normalized[0].qty) : `${normalized.length} items`;
+                    extraBill = { items: normalized, taxEnabled: taxOn, subTotal, taxTotal };
+                } else {
+                    item = val("bl-item").trim() || cat;
+                    desc = val("bl-desc").trim();
+                    qty = val("bl-qty").trim();
+                    amt = round2(num("bl-amt"));
+                }
+
                 let paid = round2(num("bl-paid"));
                 let method = val("bl-method") || "Cash";
                 if (!amt) { notif("Enter the total bill amount"); return; }
@@ -5073,20 +5679,41 @@
                         s.mat[cat].push(e);
                     }
                     e.date = date; e.det = det; e.item = item; e.qty = qty; e.bill = bill; e.amt = amt;
+                    e.voucher = customVch;
+                    if (desc) e.desc = desc; else delete e.desc;
+                    if (extraBill) {
+                        e.items = extraBill.items; e.taxEnabled = extraBill.taxEnabled; e.subTotal = extraBill.subTotal; e.taxTotal = extraBill.taxTotal;
+                    } else {
+                        delete e.items; delete e.taxEnabled; delete e.subTotal; delete e.taxTotal;
+                    }
                     attApply(e, A);
                     setEntryPaid(e, paid, method, date);
                 } else {
                     const p = date.split("-");
-                    const vch = "VCH-" + String(p[2] || "01").padStart(2, "0") + String(p[1] || "01").padStart(2, "0") + String(p[0] || "2000").slice(2) + "-" + nextMatVoucherSeq(siteIdx);
+                    const vch = customVch || ("VCH-" + String(p[2] || "01").padStart(2, "0") + String(p[1] || "01").padStart(2, "0") + String(p[0] || "2000").slice(2) + "-" + nextMatVoucherSeq(siteIdx));
                     const payments = paid > 0 ? [{ date, amount: paid, note: method, method }] : [];
                     const ne = { date, det, item, qty, bill, voucher: vch, amt, paid, payments, method };
+                    if (desc) ne.desc = desc;
+                    if (extraBill) {
+                        ne.items = extraBill.items; ne.taxEnabled = extraBill.taxEnabled; ne.subTotal = extraBill.subTotal; ne.taxTotal = extraBill.taxTotal;
+                    }
                     attApply(ne, A);
                     s.mat[cat].push(ne);
                 }
                 saveData();
                 closeModal("billModal");
+                if (openSite !== null && openSite === siteIdx) openCat["m" + openSite] = cat;
                 renderVendors(); renderDash(); refreshDaybookPage();
-                notif(isEdit ? "Bill updated" : "Bill added — " + det + (paid > 0 ? " · paid " + fmt(paid) + " · pending " + fmt(round2(amt - paid)) : " · credit " + fmt(amt)));
+                if (openSite !== null) {
+                    refreshBody(openSite, openSec[openSite] || "mat");
+                    refreshHdr(openSite);
+                }
+                if (typeof renderSites === "function") {
+                    const sv = document.getElementById("view-sites");
+                    if (sv && sv.style.display !== "none") renderSites();
+                }
+                const who = det || "Cash purchase";
+                notif(isEdit ? "Bill updated" : "Bill added — " + who + (paid > 0 ? " · paid " + fmt(paid) + (amt - paid > 0.005 ? " · pending " + fmt(round2(amt - paid)) : " · paid in full") : " · credit " + fmt(amt)));
                 billCtx = null;
             }
 
@@ -5234,43 +5861,174 @@
                 amt.max = x.pending;
             }
 
+            let payWkCtx = null;
+            let pwPaidEdited = false;
             function pwFillDl() { document.getElementById("pw-dl").innerHTML = labourers.map(l => `<option value="${esc(l.name)}">`).join(""); }
-            function openPayWorker() {
+            function openPayWorker(opts = {}) {
+                const edit = opts && opts.edit ? opts.edit : null;
+                payWkCtx = edit ? { mode: "edit", siteIdx: edit.siteIdx, cat: edit.cat, idx: edit.idx } : { mode: "add" };
+                pwPaidEdited = !!edit;
                 pwFillDl();
-                document.getElementById("pw-worker").value = "";
                 document.getElementById("pw-site").innerHTML = `<option value="__gen">General — no site</option>` + sites.map((st, i) => st.general ? "" : `<option value="${i}">${esc(st.name)}</option>`).join("");
-                document.getElementById("pw-date").value = todayStr();
-                document.getElementById("pw-days").value = ""; document.getElementById("pw-amt").value = ""; document.getElementById("pw-desc").value = "";
-                document.getElementById("pw-method").innerHTML = payMethodOpts("Cash", false);
-                pwCats();
+                if (edit) {
+                    const st = sites[edit.siteIdx];
+                    const e = st && st.lab && st.lab[edit.cat] && st.lab[edit.cat].daily ? st.lab[edit.cat].daily[edit.idx] : null;
+                    if (!e) { notif("Worker entry not found"); payWkCtx = null; return; }
+                    payWkCtx.origPart = e.part || "";
+                    document.getElementById("pw-title").textContent = "Edit Worker Entry";
+                    document.getElementById("pw-save-btn").innerHTML = "&#10003; Save Changes";
+                    document.getElementById("pw-hint").textContent = "Edit worker, site, category, date, voucher/bill no, total, paid amount, or description.";
+                    document.getElementById("pw-worker").value = e.part || "";
+                    document.getElementById("pw-site").value = st.general ? "__gen" : String(edit.siteIdx);
+                    pwCats(edit.cat);
+                    document.getElementById("pw-date").value = e.date || todayStr();
+                    document.getElementById("pw-days").value = e.days || "";
+                    document.getElementById("pw-voucher").value = e.voucher || "";
+                    document.getElementById("pw-bill").value = e.bill || "";
+                    document.getElementById("pw-amt").value = e.amt || 0;
+                    document.getElementById("pw-paid").value = e.paid || 0;
+                    document.getElementById("pw-desc").value = e.desc || "";
+                    document.getElementById("pw-method").innerHTML = payMethodOpts(billMethodOf(e), true);
+                } else {
+                    document.getElementById("pw-title").textContent = "Pay Worker";
+                    document.getElementById("pw-save-btn").innerHTML = "&#10003; Record Payment";
+                    document.getElementById("pw-hint").textContent = "Defaults to paid in full (or reduce Paid to keep a pending balance). Pick \"General — no site\" if not for a particular site.";
+                    document.getElementById("pw-worker").value = opts.worker || "";
+                    document.getElementById("pw-date").value = todayStr();
+                    document.getElementById("pw-days").value = "";
+                    document.getElementById("pw-voucher").value = "";
+                    document.getElementById("pw-bill").value = "";
+                    document.getElementById("pw-amt").value = "";
+                    document.getElementById("pw-paid").value = "";
+                    document.getElementById("pw-desc").value = "";
+                    document.getElementById("pw-method").innerHTML = payMethodOpts("Cash", true);
+                    pwCats("");
+                }
+                pwCalcRem();
                 document.getElementById("payWkModal").classList.add("open");
-                setTimeout(() => document.getElementById("pw-worker").focus(), 50);
+                setTimeout(() => document.getElementById(edit ? "pw-amt" : "pw-worker").focus(), 50);
             }
-            function pwCats() {
+            function pwCats(selCat) {
                 const v = document.getElementById("pw-site").value;
                 const st = v === "__gen" ? sites[genSiteIdx(false)] : sites[parseInt(v, 10)];
-                const cats = st ? st.labCats : DEF_LAB;
-                document.getElementById("pw-cat").innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+                const cats = (st ? st.labCats : DEF_LAB).filter(c => !(st && st.lab && st.lab[c] && st.lab[c].contract !== null) || c === selCat);
+                const csel = document.getElementById("pw-cat");
+                csel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("") + `<option value="__new">+ New category…</option>`;
+                document.getElementById("pw-new-cat").style.display = "none";
+                document.getElementById("pw-nc-name").value = "";
+                if (selCat && cats.includes(selCat)) csel.value = selCat;
+                else if (!cats.length) { csel.value = "__new"; document.getElementById("pw-new-cat").style.display = ""; }
+                else csel.selectedIndex = 0;
+            }
+            function pwCatChanged() {
+                document.getElementById("pw-new-cat").style.display = document.getElementById("pw-cat").value === "__new" ? "" : "none";
+            }
+            function pwAmtChanged() {
+                if (!pwPaidEdited) document.getElementById("pw-paid").value = document.getElementById("pw-amt").value;
+                pwCalcRem();
+            }
+            function pwPaidInput() {
+                pwPaidEdited = true;
+                const p = num("pw-paid");
+                const mEl = document.getElementById("pw-method");
+                if (p > 0 && mEl && mEl.value === "Credit") mEl.value = "Cash";
+                pwCalcRem();
+            }
+            function pwPayFull() {
+                pwPaidEdited = true;
+                document.getElementById("pw-paid").value = document.getElementById("pw-amt").value;
+                const mEl = document.getElementById("pw-method");
+                if (mEl && mEl.value === "Credit") mEl.value = "Cash";
+                pwCalcRem();
+            }
+            function pwCalcRem() {
+                const rem = round2(num("pw-amt") - num("pw-paid"));
+                const el = document.getElementById("pw-rem");
+                if (!el) return;
+                el.value = rem;
+                el.style.color = rem > 0 ? "#BA7517" : "#1D9E75";
+            }
+            function genPwVoucher() {
+                const date = val("pw-date") || todayStr();
+                const v = document.getElementById("pw-site").value;
+                const si = v === "__gen" ? genSiteIdx(false) : parseInt(v, 10);
+                const p = date.split("-");
+                const seq = (si >= 0 && sites[si]) ? nextVoucherSeq(si) : "001";
+                const el = document.getElementById("pw-voucher");
+                if (el) { el.value = `VCH-${String(p[2] || "01").padStart(2, "0")}${String(p[1] || "01").padStart(2, "0")}${String(p[0] || "2000").slice(2)}-${seq}`; el.focus(); }
+            }
+            function genPwBill() {
+                const date = val("pw-date") || todayStr();
+                const v = document.getElementById("pw-site").value;
+                const si = v === "__gen" ? genSiteIdx(false) : parseInt(v, 10);
+                const p = date.split("-");
+                const seq = (si >= 0 && sites[si]) ? nextLabBillSeq(si) : "001";
+                const el = document.getElementById("pw-bill");
+                if (el) { el.value = `BILL-${String(p[2] || "01").padStart(2, "0")}${String(p[1] || "01").padStart(2, "0")}${String(p[0] || "2000").slice(2)}-${seq}`; el.focus(); }
             }
             function saveWorkerPayment() {
+                const isEdit = payWkCtx && payWkCtx.mode === "edit";
                 const name = val("pw-worker").trim(), amt = round2(num("pw-amt"));
                 if (!name) { notif("Select or add a worker first"); return; }
-                const worker = labourers.find(w => w.name.toLowerCase() === name.toLowerCase());
-                if (!worker) { notif("Unknown worker — use + New to add them first"); return; }
+                let worker = labourers.find(w => w.name.toLowerCase() === name.toLowerCase());
+                if (!worker) {
+                    if (isEdit && name.toLowerCase() === String(payWkCtx.origPart || "").toLowerCase()) {
+                        worker = { name };
+                    } else {
+                        notif("Unknown worker — use + New to add them first"); return;
+                    }
+                }
                 if (!amt) { notif("Enter the amount"); return; }
-                const date = val("pw-date") || todayStr(), method = val("pw-method") || "Cash", desc = val("pw-desc").trim();
-                const days = parseFloat(val("pw-days")) || 0, cat = val("pw-cat");
+                let paid = round2(num("pw-paid"));
+                if (paid < 0) paid = 0;
+                if (paid > amt + 0.01) { notif("Paid (" + fmt(paid) + ") cannot be more than total (" + fmt(amt) + ")"); return; }
+                let method = val("pw-method") || "Cash";
+                if (paid > 0 && method === "Credit") { notif("Choose a payment mode (Cash / UPI / Bank / Cheque) for the paid amount"); return; }
+                if (paid === 0) method = "Credit";
+                const date = val("pw-date") || todayStr(), desc = val("pw-desc").trim();
+                const days = parseFloat(val("pw-days")) || 0;
+                const voucher = val("pw-voucher").trim(), bill = val("pw-bill").trim();
+                let cat = val("pw-cat");
+                if (cat === "__new") {
+                    cat = val("pw-nc-name").trim();
+                    if (!cat) { notif("Enter a category name"); return; }
+                }
                 const v = document.getElementById("pw-site").value;
                 const si = v === "__gen" ? genSiteIdx(true) : parseInt(v, 10);
                 const st = sites[si];
                 if (!st.labCats.includes(cat)) st.labCats.push(cat);
                 if (!st.lab[cat]) st.lab[cat] = { daily: [], contract: null, scName: "", scDesc: "" };
-                const e = { date, part: worker.name, voucher: "", bill: "", amt, paid: amt, payments: [{ date, amount: amt, note: desc || "Direct payment", method }], method };
-                if (days) e.days = days; if (desc) e.desc = desc;
-                st.lab[cat].daily.push(e);
+                if (isEdit) {
+                    const oldArr = ((sites[payWkCtx.siteIdx] || {}).lab || {})[payWkCtx.cat]?.daily;
+                    const e = oldArr ? oldArr[payWkCtx.idx] : null;
+                    if (!e) { notif("Worker entry not found — reopen and try again"); return; }
+                    if (payWkCtx.siteIdx !== si || payWkCtx.cat !== cat) {
+                        oldArr.splice(oldArr.indexOf(e), 1);
+                        st.lab[cat].daily.push(e);
+                    }
+                    e.date = date; e.part = worker.name; e.voucher = voucher; e.bill = bill; e.amt = amt;
+                    if (days) e.days = days; else delete e.days;
+                    if (desc) e.desc = desc; else delete e.desc;
+                    setEntryPaid(e, paid, method, date);
+                } else {
+                    const payments = paid > 0 ? [{ date, amount: paid, note: desc || "Direct payment", method }] : [];
+                    const e = { date, part: worker.name, voucher, bill, amt, paid, payments, method };
+                    if (days) e.days = days; if (desc) e.desc = desc;
+                    st.lab[cat].daily.push(e);
+                }
                 saveData(); closeModal("payWkModal");
-                renderLabours(); renderDash(); refreshDaybookPage(); if (typeof renderSites === "function") try { renderSites(); } catch (x) { }
-                notif("Paid " + fmt(amt) + " to " + worker.name + " (" + method + ")");
+                if (openSite !== null && openSite === si) openCat["l" + openSite] = cat;
+                renderLabours(); renderDash(); refreshDaybookPage();
+                if (openSite !== null) {
+                    refreshBody(openSite, openSec[openSite] || "lab");
+                    refreshHdr(openSite);
+                }
+                if (typeof renderSites === "function") {
+                    const sv = document.getElementById("view-sites");
+                    if (sv && sv.style.display !== "none") renderSites();
+                }
+                notif(isEdit ? "Worker entry updated" : (paid > 0 ? `Paid ${fmt(paid)} to ${worker.name} (${method})` : `Saved entry for ${worker.name} (pending ${fmt(amt)})`));
+                payWkCtx = null;
             }
 
             let supPayName = "";
@@ -5287,7 +6045,7 @@
                     (e.payments || []).forEach((pm, k) => all.push({ si, cat, ei, k, pm, e, site: st.name }));
                 })));
                 all.sort((a, b) => String(b.pm.date || "").localeCompare(String(a.pm.date || "")));
-                all.forEach(a => rows.push(`<tr><td>${fmtDate(a.pm.date)}</td><td>Bill ${esc(a.e.bill || "-")} · ${esc(a.e.item || a.cat)}<div style="font-size:10px;color:#888">${esc(a.site)}</div></td><td>${esc(a.pm.method || "")}${a.pm.note ? '<div style="font-size:10px;color:#888">' + esc(a.pm.note) + '</div>' : ''}</td><td class="r">${fmt(a.pm.amount)}</td><td></td><td><button class="btn btn-red" style="font-size:10px;padding:3px 8px" onclick="delSupPayment(${a.si},'${jsq(a.cat)}',${a.ei},${a.k})">Delete</button></td></tr>`));
+                all.forEach(a => rows.push(`<tr><td>${fmtDate(a.pm.date)}</td><td>Bill ${esc(a.e.bill || "-")} · ${esc(a.e.item || a.cat)}<div style="font-size:10px;color:#888">${esc(a.site)}</div></td><td>${esc(a.pm.method || "")}${a.pm.note ? '<div style="font-size:10px;color:#888">' + esc(a.pm.note) + '</div>' : ''}</td><td class="r">${fmt(a.pm.amount)}</td><td></td><td><button class="btn btn-red" style="font-size:10px;padding:3px 8px" onclick="delSupPayment(${a.si},'${attrJs(a.cat)}',${a.ei},${a.k})">Delete</button></td></tr>`));
                 document.getElementById("supPayBody").innerHTML = rows.length
                     ? `<div style="font-size:11px;color:#666;margin-bottom:8px">Deleting a payment puts that amount back as pending on the bill.</div><div class="tbl-wrap"><table class="etbl"><thead><tr><th>Date</th><th>Bill</th><th>Method / note</th><th class="r">Amount</th><th></th><th></th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`
                     : `<div style="padding:14px;color:#888;font-size:12px">No payments recorded for this supplier.</div>`;
@@ -5502,7 +6260,8 @@
                 else if (type.startsWith("lab-")) { const c = type.slice(4); if (sites[i].lab[c]) sites[i].lab[c].daily.splice(j, 1); }
                 saveData();
                 const sec = type === "cash" ? "cash" : type === "other" ? "other" : type === "addwork" ? "addwork" : type.startsWith("mat") ? "mat" : "lab";
-                refreshBody(i, sec); refreshHdr(i); renderDash();
+                refreshBody(i, sec); refreshHdr(i); renderDash(); refreshDaybookPage();
+                notif("Entry deleted");
             }
 
             function toggleAddSite() {
@@ -5641,6 +6400,12 @@
                         matRow++;
                         const pend = (r.amt || 0) - (r.paid || 0);
                         matData.push([matRow, r.date || "", cat, r.det || "", r.item || cat, r.bill || "", r.amt || 0, r.paid || 0, pend]);
+                        if (Array.isArray(r.items) && r.items.length > 0) {
+                            r.items.forEach(it => {
+                                const info = [it.desc || "", `Qty ${it.qty} × ${it.rate}${r.taxEnabled ? ` + ${it.gstPct || 0}% GST` : ""} = ${it.total}`].filter(Boolean).join(" | ");
+                                matData.push(["", "", "", "", "  ↳ " + (it.name || ""), info, "", "", ""]);
+                            });
+                        }
                     });
                     matData.push(["", "", "Subtotal - " + cat, "", "", "", catTotal, catPaid, catTotal - catPaid]);
                     matData.push([""]);
@@ -6078,7 +6843,7 @@
                             const siteCell = e.officeEd ? `<span class="db-office-badge">&#127970; Office</span>` : esc(e.site);
                             const editCell = attBtn(e.attE) + (e.officeEd
                                 ? `<button class="edit-btn" onclick="openEditOffice('${e.officeEd[0]}',${e.officeEd[1]})" title="Edit">&#9998;</button>`
-                                : e.ed ? `<button class="edit-btn" onclick="openEditEntry(${e.ed[0]},'${jsq(e.ed[1])}',${e.ed[2]},'${jsq(e.ed[3])}')" title="Edit">&#9998;</button>` : "");
+                                : e.ed ? `<button class="edit-btn" onclick="openEditEntry(${e.ed[0]},'${attrJs(e.ed[1])}',${e.ed[2]},'${attrJs(e.ed[3])}')" title="Edit">&#9998;</button>` : "");
                             tableRows += `<tr>
                             <td>${j === 0 && dateKey === "-" ? "<span style='color:#aaa'>-</span>" : ""}</td>
                             <td style="font-size:11px">${siteCell}</td>
